@@ -1,0 +1,183 @@
+{
+  "scope": "target_checks_only",
+  "semantic_verdict": "not_determined",
+  "preflight": {
+    "ready_for_target_checks": true,
+    "issues": [],
+    "head": "7eb1c09ba86c57e2910e0d450b26b8f161cc9f57",
+    "git_status": "",
+    "toolchain_file": "leanprover/lean4:v4.28.0",
+    "file_sha256": {
+      "JspPilot/Erdos79.lean": "54f5896087cd47e06c2d77c18553d495f330c99975782a7432dee85ba26d7995",
+      "lake-manifest.json": "306d19cd9b40de6a8d7e9447e14811a3d7b6c3603b8c1c7e828411c37b34210c",
+      "lakefile.lean": null,
+      "lakefile.toml": "43a478231ef3942ceb5ed4ae66d1cb11b69ddc90260b3f174601a0b717d7158a",
+      "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+    },
+    "manual_preconditions": [
+      "isolation and resource limits established",
+      "clean source build and trusted cache provenance recorded",
+      "actual dependency SHAs match fixed evidence",
+      "tool binaries are trusted and match the pinned toolchain",
+      "all untracked inputs and module/source mappings reviewed"
+    ],
+    "checker_compatibility": "not_probed; inspect pinned checker separately"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/Users/roman/.elan/bin/lake",
+        "--version"
+      ],
+      "cwd": "/Users/roman/Downloads/Justin Sun Prize — Secondary Tiers (~65 відкритих задач + формалізація в Lean 4)/jsp_core/release_repo",
+      "log": "/private/tmp/jsp_rel_audit/audit_out_79/version-0.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 0.034,
+      "log_sha256": "ad3249d6cc378ec1ef9d9447e4968b2c656a9e4cc567d06df5ce5bb12a1d6c05"
+    },
+    {
+      "argv": [
+        "/Users/roman/.elan/bin/lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "cwd": "/Users/roman/Downloads/Justin Sun Prize — Secondary Tiers (~65 відкритих задач + формалізація в Lean 4)/jsp_core/release_repo",
+      "log": "/private/tmp/jsp_rel_audit/audit_out_79/version-1.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 1.147,
+      "log_sha256": "f5bb5cdae1d4c482f4c81e730e632aa8c72c0c4c33c646a6846acb5d81862a81"
+    },
+    {
+      "argv": [
+        "/Users/roman/.elan/bin/lake",
+        "build",
+        "+JspPilot.Erdos79"
+      ],
+      "cwd": "/Users/roman/Downloads/Justin Sun Prize — Secondary Tiers (~65 відкритих задач + формалізація в Lean 4)/jsp_core/release_repo",
+      "log": "/private/tmp/jsp_rel_audit/audit_out_79/0000-0.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 1.614,
+      "log_sha256": "66932ed22573cd82ccb0839aa21fec6c66c2208183fde35cd101b2206623174c"
+    },
+    {
+      "argv": [
+        "/Users/roman/.elan/bin/lake",
+        "env",
+        "lean",
+        "/Users/roman/Downloads/Justin Sun Prize — Secondary Tiers (~65 відкритих задач + формалізація в Lean 4)/jsp_core/release_repo/JspPilot/Erdos79.lean"
+      ],
+      "cwd": "/Users/roman/Downloads/Justin Sun Prize — Secondary Tiers (~65 відкритих задач + формалізація в Lean 4)/jsp_core/release_repo",
+      "log": "/private/tmp/jsp_rel_audit/audit_out_79/0000-1.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 3.67,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/Users/roman/.elan/bin/lake",
+        "env",
+        "lean",
+        "/private/tmp/jsp_rel_audit/audit_out_79/Audit0000.lean"
+      ],
+      "cwd": "/Users/roman/Downloads/Justin Sun Prize — Secondary Tiers (~65 відкритих задач + формалізація в Lean 4)/jsp_core/release_repo",
+      "log": "/private/tmp/jsp_rel_audit/audit_out_79/0000-2.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 3.93,
+      "log_sha256": "59968c2d6896bb2bf5baaf384e94c74ba58e2e987c0f403f074c0eb49e1e7c20"
+    }
+  ],
+  "targets": [
+    {
+      "id": "erdos_79",
+      "declaration": "Erdos79.erdos_79",
+      "audit_file": "/private/tmp/jsp_rel_audit/audit_out_79/Audit0000.lean",
+      "audit_sha256": "4afd54da898a020eca1dab04a2527b506a7bccacbe2723b4c22395f13cebeb62",
+      "status": "standard_axioms_only",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "commands": [
+        {
+          "argv": [
+            "/Users/roman/.elan/bin/lake",
+            "build",
+            "+JspPilot.Erdos79"
+          ],
+          "cwd": "/Users/roman/Downloads/Justin Sun Prize — Secondary Tiers (~65 відкритих задач + формалізація в Lean 4)/jsp_core/release_repo",
+          "log": "/private/tmp/jsp_rel_audit/audit_out_79/0000-0.log",
+          "exit_code": 0,
+          "status": "ok",
+          "seconds": 1.614,
+          "log_sha256": "66932ed22573cd82ccb0839aa21fec6c66c2208183fde35cd101b2206623174c"
+        },
+        {
+          "argv": [
+            "/Users/roman/.elan/bin/lake",
+            "env",
+            "lean",
+            "/Users/roman/Downloads/Justin Sun Prize — Secondary Tiers (~65 відкритих задач + формалізація в Lean 4)/jsp_core/release_repo/JspPilot/Erdos79.lean"
+          ],
+          "cwd": "/Users/roman/Downloads/Justin Sun Prize — Secondary Tiers (~65 відкритих задач + формалізація в Lean 4)/jsp_core/release_repo",
+          "log": "/private/tmp/jsp_rel_audit/audit_out_79/0000-1.log",
+          "exit_code": 0,
+          "status": "ok",
+          "seconds": 3.67,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/Users/roman/.elan/bin/lake",
+            "env",
+            "lean",
+            "/private/tmp/jsp_rel_audit/audit_out_79/Audit0000.lean"
+          ],
+          "cwd": "/Users/roman/Downloads/Justin Sun Prize — Secondary Tiers (~65 відкритих задач + формалізація в Lean 4)/jsp_core/release_repo",
+          "log": "/private/tmp/jsp_rel_audit/audit_out_79/0000-2.log",
+          "exit_code": 0,
+          "status": "ok",
+          "seconds": 3.93,
+          "log_sha256": "59968c2d6896bb2bf5baaf384e94c74ba58e2e987c0f403f074c0eb49e1e7c20"
+        }
+      ]
+    }
+  ],
+  "mechanical_status": "standard_axioms_only",
+  "tool_versions": [
+    "Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)\n",
+    "Lean (version 4.28.0, arm64-apple-darwin24.6.0, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)\n"
+  ],
+  "after": {
+    "ready_for_target_checks": true,
+    "issues": [],
+    "head": "7eb1c09ba86c57e2910e0d450b26b8f161cc9f57",
+    "git_status": "",
+    "toolchain_file": "leanprover/lean4:v4.28.0",
+    "file_sha256": {
+      "JspPilot/Erdos79.lean": "54f5896087cd47e06c2d77c18553d495f330c99975782a7432dee85ba26d7995",
+      "lake-manifest.json": "306d19cd9b40de6a8d7e9447e14811a3d7b6c3603b8c1c7e828411c37b34210c",
+      "lakefile.lean": null,
+      "lakefile.toml": "43a478231ef3942ceb5ed4ae66d1cb11b69ddc90260b3f174601a0b717d7158a",
+      "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+    },
+    "manual_preconditions": [
+      "isolation and resource limits established",
+      "clean source build and trusted cache provenance recorded",
+      "actual dependency SHAs match fixed evidence",
+      "tool binaries are trusted and match the pinned toolchain",
+      "all untracked inputs and module/source mappings reviewed"
+    ],
+    "checker_compatibility": "not_probed; inspect pinned checker separately"
+  },
+  "inputs_stable": true,
+  "manifest_sha256": "19ee501bc5292e595d8d3225ebc8ffcf4935cfb0ccf474a665c367f489179126",
+  "script_sha256": "5db45dddcb4d588bc27e7c7161fbca5cedaa3e73e1c40843d21f5a214323cd07",
+  "exit_code": 0
+}

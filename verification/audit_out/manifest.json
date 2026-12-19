@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "project": {
+    "repository": "https://github.com/grizlizora/jsp-lean4-formalizations",
+    "root": "/Users/roman/Downloads/Justin Sun Prize — Secondary Tiers (~65 відкритих задач + формалізація в Lean 4)/jsp_core/release_repo",
+    "commit": "7eb1c09ba86c57e2910e0d450b26b8f161cc9f57",
+    "toolchain": "leanprover/lean4:v4.28.0",
+    "branch": "main"
+  },
+  "problems": [
+    {
+      "id": "JSP-000690",
+      "source": "FormalConjectures/ErdosProblems/834.lean (Erdős #834, Parts i & ii; Li 2025 arXiv:2512.24850)",
+      "requirements": [
+        {
+          "id": "erdos-834-part-i",
+          "description": "No transversal 3-critical 3-uniform hypergraph has minimum degree >= 7",
+          "targets": [
+            "erdos_834_parts_i"
+          ],
+          "coverage": "full",
+          "evidence": "Bollobás Set-Pairs Inequality (|H| <= 10) vs double counting (n >= 6 => |H| >= 14) in JspPilot/Erdos834PartI.lean"
+        },
+        {
+          "id": "erdos-834-part-ii",
+          "description": "Existence of a chromatic 3-critical 3-uniform hypergraph on Fin n with minimum degree >= 7",
+          "targets": [
+            "erdos_834_parts_ii"
+          ],
+          "coverage": "full",
+          "evidence": "Explicit 9-vertex 7-regular 21-edge witness synthesized by Rust kissat-hybrid SAT and kernel-verified in JspPilot/Erdos834PartII.lean"
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "erdos_834_parts_i",
+      "problem": "JSP-000690",
+      "role": "theorem",
+      "module": "JspPilot.Erdos834PartI",
+      "declaration": "Erdos834.erdos_834.parts.i",
+      "source": "JspPilot/Erdos834PartI.lean"
+    },
+    {
+      "id": "erdos_834_parts_ii",
+      "problem": "JSP-000690",
+      "role": "theorem",
+      "module": "JspPilot.Erdos834PartII",
+      "declaration": "Erdos834.erdos_834.parts.ii",
+      "source": "JspPilot/Erdos834PartII.lean"
+    }
+  ]
+}

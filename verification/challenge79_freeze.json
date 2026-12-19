@@ -1,0 +1,10 @@
+{
+  "problem_id": "JSP-000096",
+  "erdos_id": 79,
+  "source_path": "дослідження_jsp/код_github/formal-conjectures/FormalConjectures/ErdosProblems/79.lean",
+  "frozen_path": "jsp_core/lean_pilot/Challenge79.lean",
+  "target_declarations": [
+    "Erdos79.erdos_79"
+  ],
+  "sha256": "2a8efc97febf8d04df38f2eecfe3faf04f135bcf8e57242b78b3f41bf86d48e5"
+}

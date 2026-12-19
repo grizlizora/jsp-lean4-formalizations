@@ -1,0 +1,706 @@
+Erdos834.erdos_834.parts.i : Not
+  (@Exists.{1} Nat fun (n : Nat) =>
+    @Exists.{1} (Finset.{0} (Finset.{0} (Fin n))) fun (H : Finset.{0} (Finset.{0} (Fin n))) =>
+      And (@Finset.IsUniform.{0} (Fin n) H (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (And
+          (@Set.HasFiniteTransversal.{0} (Fin n)
+            (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+              (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+            (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (And
+            (Not
+              (@Set.HasFiniteTransversal.{0} (Fin n)
+                (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                  (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+            (And
+              (∀ (e : Finset.{0} (Fin n)),
+                @Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Finset.{0} (Finset.{0} (Fin n)))
+                    (@Finset.instMembership.{0} (Finset.{0} (Fin n))) H e →
+                  @Set.HasFiniteTransversal.{0} (Fin n)
+                    (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                      (@Finset.instSetLike.{0} (Finset.{0} (Fin n)))
+                      (@Finset.erase.{0} (Finset.{0} (Fin n))
+                        (fun (a b : Finset.{0} (Fin n)) => @Finset.decidableEq.{0} (Fin n) (instDecidableEqFin n) a b) H
+                        e))
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              (∀ (v : Fin n),
+                @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+                  (@Finset.hypergraphDegree.{0} (Fin n) (instDecidableEqFin n) H v))))))
+theorem Erdos834.erdos_834.parts.i : Not
+  (@Exists.{1} Nat fun (n : Nat) =>
+    @Exists.{1} (Finset.{0} (Finset.{0} (Fin n))) fun (H : Finset.{0} (Finset.{0} (Fin n))) =>
+      And (@Finset.IsUniform.{0} (Fin n) H (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (And
+          (@Set.HasFiniteTransversal.{0} (Fin n)
+            (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+              (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+            (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (And
+            (Not
+              (@Set.HasFiniteTransversal.{0} (Fin n)
+                (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                  (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+            (And
+              (∀ (e : Finset.{0} (Fin n)),
+                @Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Finset.{0} (Finset.{0} (Fin n)))
+                    (@Finset.instMembership.{0} (Finset.{0} (Fin n))) H e →
+                  @Set.HasFiniteTransversal.{0} (Fin n)
+                    (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                      (@Finset.instSetLike.{0} (Finset.{0} (Fin n)))
+                      (@Finset.erase.{0} (Finset.{0} (Fin n))
+                        (fun (a b : Finset.{0} (Fin n)) => @Finset.decidableEq.{0} (Fin n) (instDecidableEqFin n) a b) H
+                        e))
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              (∀ (v : Fin n),
+                @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+                  (@Finset.hypergraphDegree.{0} (Fin n) (instDecidableEqFin n) H v)))))) :=
+fun
+    (a :
+      @Exists.{1} Nat fun (n : Nat) =>
+        @Exists.{1} (Finset.{0} (Finset.{0} (Fin n))) fun (H : Finset.{0} (Finset.{0} (Fin n))) =>
+          And (@Finset.IsUniform.{0} (Fin n) H (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (And
+              (@Set.HasFiniteTransversal.{0} (Fin n)
+                (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                  (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (And
+                (Not
+                  (@Set.HasFiniteTransversal.{0} (Fin n)
+                    (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                      (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                (And
+                  (∀ (e : Finset.{0} (Fin n)),
+                    @Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Finset.{0} (Finset.{0} (Fin n)))
+                        (@Finset.instMembership.{0} (Finset.{0} (Fin n))) H e →
+                      @Set.HasFiniteTransversal.{0} (Fin n)
+                        (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                          (@Finset.instSetLike.{0} (Finset.{0} (Fin n)))
+                          (@Finset.erase.{0} (Finset.{0} (Fin n))
+                            (fun (a b : Finset.{0} (Fin n)) =>
+                              @Finset.decidableEq.{0} (Fin n) (instDecidableEqFin n) a b)
+                            H e))
+                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                  (∀ (v : Fin n),
+                    @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+                      (@Finset.hypergraphDegree.{0} (Fin n) (instDecidableEqFin n) H v)))))) =>
+  @Exists.casesOn.{1} Nat
+    (fun (n : Nat) =>
+      @Exists.{1} (Finset.{0} (Finset.{0} (Fin n))) fun (H : Finset.{0} (Finset.{0} (Fin n))) =>
+        And (@Finset.IsUniform.{0} (Fin n) H (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (And
+            (@Set.HasFiniteTransversal.{0} (Fin n)
+              (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+              (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (And
+              (Not
+                (@Set.HasFiniteTransversal.{0} (Fin n)
+                  (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                    (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+              (And
+                (∀ (e : Finset.{0} (Fin n)),
+                  @Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Finset.{0} (Finset.{0} (Fin n)))
+                      (@Finset.instMembership.{0} (Finset.{0} (Fin n))) H e →
+                    @Set.HasFiniteTransversal.{0} (Fin n)
+                      (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                        (@Finset.instSetLike.{0} (Finset.{0} (Fin n)))
+                        (@Finset.erase.{0} (Finset.{0} (Fin n))
+                          (fun (a b : Finset.{0} (Fin n)) => @Finset.decidableEq.{0} (Fin n) (instDecidableEqFin n) a b)
+                          H e))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (∀ (v : Fin n),
+                  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+                    (@Finset.hypergraphDegree.{0} (Fin n) (instDecidableEqFin n) H v))))))
+    (fun
+        (x :
+          @Exists.{1} Nat fun (n : Nat) =>
+            @Exists.{1} (Finset.{0} (Finset.{0} (Fin n))) fun (H : Finset.{0} (Finset.{0} (Fin n))) =>
+              And (@Finset.IsUniform.{0} (Fin n) H (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (And
+                  (@Set.HasFiniteTransversal.{0} (Fin n)
+                    (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                      (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (And
+                    (Not
+                      (@Set.HasFiniteTransversal.{0} (Fin n)
+                        (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                          (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    (And
+                      (∀ (e : Finset.{0} (Fin n)),
+                        @Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Finset.{0} (Finset.{0} (Fin n)))
+                            (@Finset.instMembership.{0} (Finset.{0} (Fin n))) H e →
+                          @Set.HasFiniteTransversal.{0} (Fin n)
+                            (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                              (@Finset.instSetLike.{0} (Finset.{0} (Fin n)))
+                              (@Finset.erase.{0} (Finset.{0} (Fin n))
+                                (fun (a b : Finset.{0} (Fin n)) =>
+                                  @Finset.decidableEq.{0} (Fin n) (instDecidableEqFin n) a b)
+                                H e))
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (∀ (v : Fin n),
+                        @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+                          (@Finset.hypergraphDegree.{0} (Fin n) (instDecidableEqFin n) H v)))))) =>
+      False)
+    a
+    fun (n : Nat)
+      (h :
+        @Exists.{1} (Finset.{0} (Finset.{0} (Fin n))) fun (H : Finset.{0} (Finset.{0} (Fin n))) =>
+          And (@Finset.IsUniform.{0} (Fin n) H (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (And
+              (@Set.HasFiniteTransversal.{0} (Fin n)
+                (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                  (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (And
+                (Not
+                  (@Set.HasFiniteTransversal.{0} (Fin n)
+                    (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                      (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                (And
+                  (∀ (e : Finset.{0} (Fin n)),
+                    @Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Finset.{0} (Finset.{0} (Fin n)))
+                        (@Finset.instMembership.{0} (Finset.{0} (Fin n))) H e →
+                      @Set.HasFiniteTransversal.{0} (Fin n)
+                        (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                          (@Finset.instSetLike.{0} (Finset.{0} (Fin n)))
+                          (@Finset.erase.{0} (Finset.{0} (Fin n))
+                            (fun (a b : Finset.{0} (Fin n)) =>
+                              @Finset.decidableEq.{0} (Fin n) (instDecidableEqFin n) a b)
+                            H e))
+                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                  (∀ (v : Fin n),
+                    @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+                      (@Finset.hypergraphDegree.{0} (Fin n) (instDecidableEqFin n) H v)))))) =>
+    @Exists.casesOn.{1} (Finset.{0} (Finset.{0} (Fin n)))
+      (fun (H : Finset.{0} (Finset.{0} (Fin n))) =>
+        And (@Finset.IsUniform.{0} (Fin n) H (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (And
+            (@Set.HasFiniteTransversal.{0} (Fin n)
+              (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+              (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (And
+              (Not
+                (@Set.HasFiniteTransversal.{0} (Fin n)
+                  (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                    (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+              (And
+                (∀ (e : Finset.{0} (Fin n)),
+                  @Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Finset.{0} (Finset.{0} (Fin n)))
+                      (@Finset.instMembership.{0} (Finset.{0} (Fin n))) H e →
+                    @Set.HasFiniteTransversal.{0} (Fin n)
+                      (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                        (@Finset.instSetLike.{0} (Finset.{0} (Fin n)))
+                        (@Finset.erase.{0} (Finset.{0} (Fin n))
+                          (fun (a b : Finset.{0} (Fin n)) => @Finset.decidableEq.{0} (Fin n) (instDecidableEqFin n) a b)
+                          H e))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (∀ (v : Fin n),
+                  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+                    (@Finset.hypergraphDegree.{0} (Fin n) (instDecidableEqFin n) H v))))))
+      (fun
+          (x :
+            @Exists.{1} (Finset.{0} (Finset.{0} (Fin n))) fun (H : Finset.{0} (Finset.{0} (Fin n))) =>
+              And (@Finset.IsUniform.{0} (Fin n) H (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (And
+                  (@Set.HasFiniteTransversal.{0} (Fin n)
+                    (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                      (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (And
+                    (Not
+                      (@Set.HasFiniteTransversal.{0} (Fin n)
+                        (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                          (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    (And
+                      (∀ (e : Finset.{0} (Fin n)),
+                        @Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Finset.{0} (Finset.{0} (Fin n)))
+                            (@Finset.instMembership.{0} (Finset.{0} (Fin n))) H e →
+                          @Set.HasFiniteTransversal.{0} (Fin n)
+                            (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                              (@Finset.instSetLike.{0} (Finset.{0} (Fin n)))
+                              (@Finset.erase.{0} (Finset.{0} (Fin n))
+                                (fun (a b : Finset.{0} (Fin n)) =>
+                                  @Finset.decidableEq.{0} (Fin n) (instDecidableEqFin n) a b)
+                                H e))
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (∀ (v : Fin n),
+                        @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+                          (@Finset.hypergraphDegree.{0} (Fin n) (instDecidableEqFin n) H v)))))) =>
+        False)
+      h
+      fun (H : Finset.{0} (Finset.{0} (Fin n)))
+        (h :
+          And (@Finset.IsUniform.{0} (Fin n) H (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (And
+              (@Set.HasFiniteTransversal.{0} (Fin n)
+                (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                  (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (And
+                (Not
+                  (@Set.HasFiniteTransversal.{0} (Fin n)
+                    (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                      (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                (And
+                  (∀ (e : Finset.{0} (Fin n)),
+                    @Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Finset.{0} (Finset.{0} (Fin n)))
+                        (@Finset.instMembership.{0} (Finset.{0} (Fin n))) H e →
+                      @Set.HasFiniteTransversal.{0} (Fin n)
+                        (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                          (@Finset.instSetLike.{0} (Finset.{0} (Fin n)))
+                          (@Finset.erase.{0} (Finset.{0} (Fin n))
+                            (fun (a b : Finset.{0} (Fin n)) =>
+                              @Finset.decidableEq.{0} (Fin n) (instDecidableEqFin n) a b)
+                            H e))
+                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                  (∀ (v : Fin n),
+                    @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+                      (@Finset.hypergraphDegree.{0} (Fin n) (instDecidableEqFin n) H v)))))) =>
+      @And.casesOn.{0} (@Finset.IsUniform.{0} (Fin n) H (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (And
+          (@Set.HasFiniteTransversal.{0} (Fin n)
+            (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+              (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+            (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (And
+            (Not
+              (@Set.HasFiniteTransversal.{0} (Fin n)
+                (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                  (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+            (And
+              (∀ (e : Finset.{0} (Fin n)),
+                @Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Finset.{0} (Finset.{0} (Fin n)))
+                    (@Finset.instMembership.{0} (Finset.{0} (Fin n))) H e →
+                  @Set.HasFiniteTransversal.{0} (Fin n)
+                    (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                      (@Finset.instSetLike.{0} (Finset.{0} (Fin n)))
+                      (@Finset.erase.{0} (Finset.{0} (Fin n))
+                        (fun (a b : Finset.{0} (Fin n)) => @Finset.decidableEq.{0} (Fin n) (instDecidableEqFin n) a b) H
+                        e))
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              (∀ (v : Fin n),
+                @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+                  (@Finset.hypergraphDegree.{0} (Fin n) (instDecidableEqFin n) H v)))))
+        (fun
+            (x :
+              And (@Finset.IsUniform.{0} (Fin n) H (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (And
+                  (@Set.HasFiniteTransversal.{0} (Fin n)
+                    (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                      (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (And
+                    (Not
+                      (@Set.HasFiniteTransversal.{0} (Fin n)
+                        (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                          (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    (And
+                      (∀ (e : Finset.{0} (Fin n)),
+                        @Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Finset.{0} (Finset.{0} (Fin n)))
+                            (@Finset.instMembership.{0} (Finset.{0} (Fin n))) H e →
+                          @Set.HasFiniteTransversal.{0} (Fin n)
+                            (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                              (@Finset.instSetLike.{0} (Finset.{0} (Fin n)))
+                              (@Finset.erase.{0} (Finset.{0} (Fin n))
+                                (fun (a b : Finset.{0} (Fin n)) =>
+                                  @Finset.decidableEq.{0} (Fin n) (instDecidableEqFin n) a b)
+                                H e))
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (∀ (v : Fin n),
+                        @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+                          (@Finset.hypergraphDegree.{0} (Fin n) (instDecidableEqFin n) H v)))))) =>
+          False)
+        h
+        fun (hunif : @Finset.IsUniform.{0} (Fin n) H (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (right :
+            And
+              (@Set.HasFiniteTransversal.{0} (Fin n)
+                (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                  (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (And
+                (Not
+                  (@Set.HasFiniteTransversal.{0} (Fin n)
+                    (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                      (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                (And
+                  (∀ (e : Finset.{0} (Fin n)),
+                    @Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Finset.{0} (Finset.{0} (Fin n)))
+                        (@Finset.instMembership.{0} (Finset.{0} (Fin n))) H e →
+                      @Set.HasFiniteTransversal.{0} (Fin n)
+                        (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                          (@Finset.instSetLike.{0} (Finset.{0} (Fin n)))
+                          (@Finset.erase.{0} (Finset.{0} (Fin n))
+                            (fun (a b : Finset.{0} (Fin n)) =>
+                              @Finset.decidableEq.{0} (Fin n) (instDecidableEqFin n) a b)
+                            H e))
+                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                  (∀ (v : Fin n),
+                    @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+                      (@Finset.hypergraphDegree.{0} (Fin n) (instDecidableEqFin n) H v))))) =>
+        @And.casesOn.{0}
+          (@Set.HasFiniteTransversal.{0} (Fin n)
+            (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+              (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+            (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (And
+            (Not
+              (@Set.HasFiniteTransversal.{0} (Fin n)
+                (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                  (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+            (And
+              (∀ (e : Finset.{0} (Fin n)),
+                @Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Finset.{0} (Finset.{0} (Fin n)))
+                    (@Finset.instMembership.{0} (Finset.{0} (Fin n))) H e →
+                  @Set.HasFiniteTransversal.{0} (Fin n)
+                    (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                      (@Finset.instSetLike.{0} (Finset.{0} (Fin n)))
+                      (@Finset.erase.{0} (Finset.{0} (Fin n))
+                        (fun (a b : Finset.{0} (Fin n)) => @Finset.decidableEq.{0} (Fin n) (instDecidableEqFin n) a b) H
+                        e))
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              (∀ (v : Fin n),
+                @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+                  (@Finset.hypergraphDegree.{0} (Fin n) (instDecidableEqFin n) H v))))
+          (fun
+              (x :
+                And
+                  (@Set.HasFiniteTransversal.{0} (Fin n)
+                    (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                      (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (And
+                    (Not
+                      (@Set.HasFiniteTransversal.{0} (Fin n)
+                        (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                          (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    (And
+                      (∀ (e : Finset.{0} (Fin n)),
+                        @Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Finset.{0} (Finset.{0} (Fin n)))
+                            (@Finset.instMembership.{0} (Finset.{0} (Fin n))) H e →
+                          @Set.HasFiniteTransversal.{0} (Fin n)
+                            (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                              (@Finset.instSetLike.{0} (Finset.{0} (Fin n)))
+                              (@Finset.erase.{0} (Finset.{0} (Fin n))
+                                (fun (a b : Finset.{0} (Fin n)) =>
+                                  @Finset.decidableEq.{0} (Fin n) (instDecidableEqFin n) a b)
+                                H e))
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (∀ (v : Fin n),
+                        @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+                          (@Finset.hypergraphDegree.{0} (Fin n) (instDecidableEqFin n) H v))))) =>
+            False)
+          right
+          fun
+            (_ht3 :
+              @Set.HasFiniteTransversal.{0} (Fin n)
+                (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                  (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (right :
+              And
+                (Not
+                  (@Set.HasFiniteTransversal.{0} (Fin n)
+                    (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                      (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                (And
+                  (∀ (e : Finset.{0} (Fin n)),
+                    @Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Finset.{0} (Finset.{0} (Fin n)))
+                        (@Finset.instMembership.{0} (Finset.{0} (Fin n))) H e →
+                      @Set.HasFiniteTransversal.{0} (Fin n)
+                        (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                          (@Finset.instSetLike.{0} (Finset.{0} (Fin n)))
+                          (@Finset.erase.{0} (Finset.{0} (Fin n))
+                            (fun (a b : Finset.{0} (Fin n)) =>
+                              @Finset.decidableEq.{0} (Fin n) (instDecidableEqFin n) a b)
+                            H e))
+                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                  (∀ (v : Fin n),
+                    @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+                      (@Finset.hypergraphDegree.{0} (Fin n) (instDecidableEqFin n) H v)))) =>
+          @And.casesOn.{0}
+            (Not
+              (@Set.HasFiniteTransversal.{0} (Fin n)
+                (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                  (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+            (And
+              (∀ (e : Finset.{0} (Fin n)),
+                @Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Finset.{0} (Finset.{0} (Fin n)))
+                    (@Finset.instMembership.{0} (Finset.{0} (Fin n))) H e →
+                  @Set.HasFiniteTransversal.{0} (Fin n)
+                    (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                      (@Finset.instSetLike.{0} (Finset.{0} (Fin n)))
+                      (@Finset.erase.{0} (Finset.{0} (Fin n))
+                        (fun (a b : Finset.{0} (Fin n)) => @Finset.decidableEq.{0} (Fin n) (instDecidableEqFin n) a b) H
+                        e))
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              (∀ (v : Fin n),
+                @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+                  (@Finset.hypergraphDegree.{0} (Fin n) (instDecidableEqFin n) H v)))
+            (fun
+                (x :
+                  And
+                    (Not
+                      (@Set.HasFiniteTransversal.{0} (Fin n)
+                        (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                          (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    (And
+                      (∀ (e : Finset.{0} (Fin n)),
+                        @Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Finset.{0} (Finset.{0} (Fin n)))
+                            (@Finset.instMembership.{0} (Finset.{0} (Fin n))) H e →
+                          @Set.HasFiniteTransversal.{0} (Fin n)
+                            (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                              (@Finset.instSetLike.{0} (Finset.{0} (Fin n)))
+                              (@Finset.erase.{0} (Finset.{0} (Fin n))
+                                (fun (a b : Finset.{0} (Fin n)) =>
+                                  @Finset.decidableEq.{0} (Fin n) (instDecidableEqFin n) a b)
+                                H e))
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (∀ (v : Fin n),
+                        @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+                          (@Finset.hypergraphDegree.{0} (Fin n) (instDecidableEqFin n) H v)))) =>
+              False)
+            right
+            fun
+              (hnot2 :
+                Not
+                  (@Set.HasFiniteTransversal.{0} (Fin n)
+                    (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                      (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+              (right :
+                And
+                  (∀ (e : Finset.{0} (Fin n)),
+                    @Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Finset.{0} (Finset.{0} (Fin n)))
+                        (@Finset.instMembership.{0} (Finset.{0} (Fin n))) H e →
+                      @Set.HasFiniteTransversal.{0} (Fin n)
+                        (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                          (@Finset.instSetLike.{0} (Finset.{0} (Fin n)))
+                          (@Finset.erase.{0} (Finset.{0} (Fin n))
+                            (fun (a b : Finset.{0} (Fin n)) =>
+                              @Finset.decidableEq.{0} (Fin n) (instDecidableEqFin n) a b)
+                            H e))
+                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                  (∀ (v : Fin n),
+                    @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+                      (@Finset.hypergraphDegree.{0} (Fin n) (instDecidableEqFin n) H v))) =>
+            @And.casesOn.{0}
+              (∀ (e : Finset.{0} (Fin n)),
+                @Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Finset.{0} (Finset.{0} (Fin n)))
+                    (@Finset.instMembership.{0} (Finset.{0} (Fin n))) H e →
+                  @Set.HasFiniteTransversal.{0} (Fin n)
+                    (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                      (@Finset.instSetLike.{0} (Finset.{0} (Fin n)))
+                      (@Finset.erase.{0} (Finset.{0} (Fin n))
+                        (fun (a b : Finset.{0} (Fin n)) => @Finset.decidableEq.{0} (Fin n) (instDecidableEqFin n) a b) H
+                        e))
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              (∀ (v : Fin n),
+                @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+                  (@Finset.hypergraphDegree.{0} (Fin n) (instDecidableEqFin n) H v))
+              (fun
+                  (x :
+                    And
+                      (∀ (e : Finset.{0} (Fin n)),
+                        @Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Finset.{0} (Finset.{0} (Fin n)))
+                            (@Finset.instMembership.{0} (Finset.{0} (Fin n))) H e →
+                          @Set.HasFiniteTransversal.{0} (Fin n)
+                            (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                              (@Finset.instSetLike.{0} (Finset.{0} (Fin n)))
+                              (@Finset.erase.{0} (Finset.{0} (Fin n))
+                                (fun (a b : Finset.{0} (Fin n)) =>
+                                  @Finset.decidableEq.{0} (Fin n) (instDecidableEqFin n) a b)
+                                H e))
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                      (∀ (v : Fin n),
+                        @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+                          (@Finset.hypergraphDegree.{0} (Fin n) (instDecidableEqFin n) H v))) =>
+                False)
+              right
+              fun
+                (hcrit :
+                  ∀ (e : Finset.{0} (Fin n)),
+                    @Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Finset.{0} (Finset.{0} (Fin n)))
+                        (@Finset.instMembership.{0} (Finset.{0} (Fin n))) H e →
+                      @Set.HasFiniteTransversal.{0} (Fin n)
+                        (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                          (@Finset.instSetLike.{0} (Finset.{0} (Fin n)))
+                          (@Finset.erase.{0} (Finset.{0} (Fin n))
+                            (fun (a b : Finset.{0} (Fin n)) =>
+                              @Finset.decidableEq.{0} (Fin n) (instDecidableEqFin n) a b)
+                            H e))
+                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (hdeg :
+                  ∀ (v : Fin n),
+                    @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+                      (@Finset.hypergraphDegree.{0} (Fin n) (instDecidableEqFin n) H v)) =>
+              have hne : @Finset.Nonempty.{0} (Finset.{0} (Fin n)) H :=
+                @Decidable.byContradiction (@Finset.Nonempty.{0} (Finset.{0} (Fin n)) H)
+                  (@Finset.decidableNonempty.{0} (Finset.{0} (Fin n)) H)
+                  fun (hempty : Not (@Finset.Nonempty.{0} (Finset.{0} (Fin n)) H)) =>
+                  hnot2
+                    (@Exists.intro.{1} (Finset.{0} (Fin n))
+                      (fun (S : Finset.{0} (Fin n)) =>
+                        And
+                          (@LE.le.{0} Nat instLENat (@Finset.card.{0} (Fin n) S)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                          (∀ (e : Finset.{0} (Fin n)),
+                            @Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Set.{0} (Finset.{0} (Fin n)))
+                                (@Set.instMembership.{0} (Finset.{0} (Fin n)))
+                                (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                                  (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                                e →
+                              @Exists.{1} (Fin n) fun (v : Fin n) =>
+                                And
+                                  (@Membership.mem.{0, 0} (Fin n) (Finset.{0} (Fin n))
+                                    (@Finset.instMembership.{0} (Fin n)) S v)
+                                  (@Membership.mem.{0, 0} (Fin n) (Finset.{0} (Fin n))
+                                    (@Finset.instMembership.{0} (Fin n)) e v)))
+                      (@EmptyCollection.emptyCollection.{0} (Finset.{0} (Fin n))
+                        (@Finset.instEmptyCollection.{0} (Fin n)))
+                      (@And.intro
+                        (@LE.le.{0} Nat instLENat
+                          (@Finset.card.{0} (Fin n)
+                            (@EmptyCollection.emptyCollection.{0} (Finset.{0} (Fin n))
+                              (@Finset.instEmptyCollection.{0} (Fin n))))
+                          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                        (∀ (e : Finset.{0} (Fin n)),
+                          @Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Set.{0} (Finset.{0} (Fin n)))
+                              (@Set.instMembership.{0} (Finset.{0} (Fin n)))
+                              (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                                (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                              e →
+                            @Exists.{1} (Fin n) fun (v : Fin n) =>
+                              And
+                                (@Membership.mem.{0, 0} (Fin n) (Finset.{0} (Fin n))
+                                  (@Finset.instMembership.{0} (Fin n))
+                                  (@EmptyCollection.emptyCollection.{0} (Finset.{0} (Fin n))
+                                    (@Finset.instEmptyCollection.{0} (Fin n)))
+                                  v)
+                                (@Membership.mem.{0, 0} (Fin n) (Finset.{0} (Fin n))
+                                  (@Finset.instMembership.{0} (Fin n)) e v))
+                        (@of_eq_true
+                          (@LE.le.{0} Nat instLENat
+                            (@OfNat.ofNat.{0} Nat (nat_lit 0)
+                              (@Zero.toOfNat0.{0} Nat
+                                (@AddZero.toZero.{0} Nat
+                                  (@AddZeroClass.toAddZero.{0} Nat
+                                    (@AddMonoid.toAddZeroClass.{0} Nat Nat.instAddMonoid)))))
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                          (@one_le._simp_3.{0} Nat (@AddMonoid.toAddZeroClass.{0} Nat Nat.instAddMonoid) instLENat
+                            Nat.instCanonicallyOrderedAdd
+                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        fun (e : Finset.{0} (Fin n))
+                          (he :
+                            @Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Set.{0} (Finset.{0} (Fin n)))
+                              (@Set.instMembership.{0} (Finset.{0} (Fin n)))
+                              (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                                (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                              e) =>
+                        @False.elim.{0}
+                          (@Exists.{1} (Fin n) fun (v : Fin n) =>
+                            And
+                              (@Membership.mem.{0, 0} (Fin n) (Finset.{0} (Fin n)) (@Finset.instMembership.{0} (Fin n))
+                                (@EmptyCollection.emptyCollection.{0} (Finset.{0} (Fin n))
+                                  (@Finset.instEmptyCollection.{0} (Fin n)))
+                                v)
+                              (@Membership.mem.{0, 0} (Fin n) (Finset.{0} (Fin n)) (@Finset.instMembership.{0} (Fin n))
+                                e v))
+                          (@Eq.mp.{0}
+                            (@Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Set.{0} (Finset.{0} (Fin n)))
+                              (@Set.instMembership.{0} (Finset.{0} (Fin n)))
+                              (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                                (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                              e)
+                            False
+                            (@Eq.trans.{1} Prop
+                              (@Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Set.{0} (Finset.{0} (Fin n)))
+                                (@Set.instMembership.{0} (Finset.{0} (Fin n)))
+                                (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                                  (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                                e)
+                              (@Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Set.{0} (Finset.{0} (Fin n)))
+                                (@Set.instMembership.{0} (Finset.{0} (Fin n)))
+                                (@EmptyCollection.emptyCollection.{0} (Set.{0} (Finset.{0} (Fin n)))
+                                  (@Set.instEmptyCollection.{0} (Finset.{0} (Fin n))))
+                                e)
+                              False
+                              (@congrFun'.{1, 1} (Finset.{0} (Fin n)) Prop
+                                (@Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Set.{0} (Finset.{0} (Fin n)))
+                                  (@Set.instMembership.{0} (Finset.{0} (Fin n)))
+                                  (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                                    (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H))
+                                (@Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Set.{0} (Finset.{0} (Fin n)))
+                                  (@Set.instMembership.{0} (Finset.{0} (Fin n)))
+                                  (@EmptyCollection.emptyCollection.{0} (Set.{0} (Finset.{0} (Fin n)))
+                                    (@Set.instEmptyCollection.{0} (Finset.{0} (Fin n)))))
+                                (@congrArg.{1, 1} (Set.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n) → Prop)
+                                  (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                                    (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                                  (@EmptyCollection.emptyCollection.{0} (Set.{0} (Finset.{0} (Fin n)))
+                                    (@Set.instEmptyCollection.{0} (Finset.{0} (Fin n))))
+                                  (@Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Set.{0} (Finset.{0} (Fin n)))
+                                    (@Set.instMembership.{0} (Finset.{0} (Fin n))))
+                                  (@Eq.trans.{1} (Set.{0} (Finset.{0} (Fin n)))
+                                    (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                                      (@Finset.instSetLike.{0} (Finset.{0} (Fin n))) H)
+                                    (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                                      (@Finset.instSetLike.{0} (Finset.{0} (Fin n)))
+                                      (@EmptyCollection.emptyCollection.{0} (Finset.{0} (Finset.{0} (Fin n)))
+                                        (@Finset.instEmptyCollection.{0} (Finset.{0} (Fin n)))))
+                                    (@EmptyCollection.emptyCollection.{0} (Set.{0} (Finset.{0} (Fin n)))
+                                      (@Set.instEmptyCollection.{0} (Finset.{0} (Fin n))))
+                                    (@congrArg.{1, 1} (Finset.{0} (Finset.{0} (Fin n))) (Set.{0} (Finset.{0} (Fin n))) H
+                                      (@EmptyCollection.emptyCollection.{0} (Finset.{0} (Finset.{0} (Fin n)))
+                                        (@Finset.instEmptyCollection.{0} (Finset.{0} (Fin n))))
+                                      (@SetLike.coe.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                                        (@Finset.instSetLike.{0} (Finset.{0} (Fin n))))
+                                      (@Eq.mp.{0} (Not (@Finset.Nonempty.{0} (Finset.{0} (Fin n)) H))
+                                        (@Eq.{1} (Finset.{0} (Finset.{0} (Fin n))) H
+                                          (@EmptyCollection.emptyCollection.{0} (Finset.{0} (Finset.{0} (Fin n)))
+                                            (@Finset.instEmptyCollection.{0} (Finset.{0} (Fin n)))))
+                                        (@congrArg.{1, 1} Prop Prop (Not (@Finset.Nonempty.{0} (Finset.{0} (Fin n)) H))
+                                          (@Eq.{1} (Finset.{0} (Finset.{0} (Fin n))) H
+                                            (@EmptyCollection.emptyCollection.{0} (Finset.{0} (Finset.{0} (Fin n)))
+                                              (@Finset.instEmptyCollection.{0} (Finset.{0} (Fin n)))))
+                                          (fun (_a : Prop) => _a)
+                                          (@propext (Not (@Finset.Nonempty.{0} (Finset.{0} (Fin n)) H))
+                                            (@Eq.{1} (Finset.{0} (Finset.{0} (Fin n))) H
+                                              (@EmptyCollection.emptyCollection.{0} (Finset.{0} (Finset.{0} (Fin n)))
+                                                (@Finset.instEmptyCollection.{0} (Finset.{0} (Fin n)))))
+                                            (@Finset.not_nonempty_iff_eq_empty.{0} (Finset.{0} (Fin n)) H)))
+                                        hempty))
+                                    (@Finset.coe_empty.{0} (Finset.{0} (Fin n)))))
+                                e)
+                              (@Set.mem_empty_iff_false._simp_1.{0} (Finset.{0} (Fin n)) e))
+                            he)));
+              have hle :
+                @LE.le.{0} Nat instLENat (@Finset.card.{0} (Finset.{0} (Fin n)) H)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 10) (instOfNatNat (nat_lit 10))) :=
+                @_private.JspPilot.Erdos834PartI.0.Erdos834.card_le_ten_of_transversal_crit n H hunif hnot2 hcrit;
+              have hge :
+                @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 14) (instOfNatNat (nat_lit 14)))
+                  (@Finset.card.{0} (Finset.{0} (Fin n)) H) :=
+                @_private.JspPilot.Erdos834PartI.0.Erdos834.fourteen_le_card_of_min_deg_seven n H hunif hne hdeg;
+              Erdos834.erdos_834.parts.i._proof_1_1 n H hle hge
+'Erdos834.erdos_834.parts.i' depends on axioms: [propext, Classical.choice, Quot.sound]

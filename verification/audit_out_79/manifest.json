@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "project": {
+    "repository": "https://github.com/grizlizora/jsp-lean4-formalizations",
+    "root": "/Users/roman/Downloads/Justin Sun Prize — Secondary Tiers (~65 відкритих задач + формалізація в Lean 4)/jsp_core/release_repo",
+    "commit": "7eb1c09ba86c57e2910e0d450b26b8f161cc9f57",
+    "toolchain": "leanprover/lean4:v4.28.0",
+    "branch": "main"
+  },
+  "problems": [
+    {
+      "id": "JSP-000096",
+      "source": "FormalConjectures/ErdosProblems/79.lean (Erdős #79; Wigderson 2024 arXiv:2409.05931)",
+      "requirements": [
+        {
+          "id": "erdos-79-infinitely-many-minimal",
+          "description": "For every N there exists n >= N and a simple graph G on Fin n that is not Ramsey size linear while every proper subgraph H < top is Ramsey size linear",
+          "targets": [
+            "erdos_79"
+          ],
+          "coverage": "full",
+          "evidence": "Elementary 4-lemma proof (Chvatal forest bound + finite Bernoulli first-moment dense non-RSL bound + Erdos 1959 high-girth dense graph + inclusion-minimal subgraph) in JspPilot/Erdos79.lean"
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "erdos_79",
+      "problem": "JSP-000096",
+      "role": "theorem",
+      "module": "JspPilot.Erdos79",
+      "declaration": "Erdos79.erdos_79",
+      "source": "JspPilot/Erdos79.lean"
+    }
+  ]
+}

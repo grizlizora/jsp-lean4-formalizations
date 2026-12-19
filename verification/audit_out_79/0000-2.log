@@ -1,0 +1,1057 @@
+Erdos79.erdos_79 : ∀ (N : Nat),
+  @Exists.{1} Nat fun (n : Nat) =>
+    @Exists.{0} (@LE.le.{0} Nat instLENat N n) fun (x : @LE.le.{0} Nat instLENat N n) =>
+      @Exists.{1} (SimpleGraph.{0} (Fin n)) fun (G : SimpleGraph.{0} (Fin n)) =>
+        And (Not (@SimpleGraph.IsRamseySizeLinear.{0} (Fin n) (Fin.fintype n) G))
+          (∀ (H : @SimpleGraph.Subgraph.{0} (Fin n) G),
+            @LT.lt.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                (@Preorder.toLT.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                  (@PartialOrder.toPreorder.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                    (@SimpleGraph.Subgraph.instPartialOrder.{0} (Fin n) G)))
+                H (@Top.top.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G) (@SimpleGraph.Subgraph.instTop.{0} (Fin n) G)) →
+              @SimpleGraph.IsRamseySizeLinear.{0} (@Set.Elem.{0} (Fin n) (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H))
+                (@Subtype.fintype.{0} (Fin n)
+                  (@Membership.mem.{0, 0} (Fin n) (Set.{0} (Fin n)) (@Set.instMembership.{0} (Fin n))
+                    (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H))
+                  (fun (a : Fin n) =>
+                    Classical.propDecidable
+                      (@Membership.mem.{0, 0} (Fin n) (Set.{0} (Fin n)) (@Set.instMembership.{0} (Fin n))
+                        (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H) a))
+                  (Fin.fintype n))
+                (@SimpleGraph.Subgraph.coe.{0} (Fin n) G H))
+theorem Erdos79.erdos_79 : ∀ (N : Nat),
+  @Exists.{1} Nat fun (n : Nat) =>
+    @Exists.{0} (@LE.le.{0} Nat instLENat N n) fun (x : @LE.le.{0} Nat instLENat N n) =>
+      @Exists.{1} (SimpleGraph.{0} (Fin n)) fun (G : SimpleGraph.{0} (Fin n)) =>
+        And (Not (@SimpleGraph.IsRamseySizeLinear.{0} (Fin n) (Fin.fintype n) G))
+          (∀ (H : @SimpleGraph.Subgraph.{0} (Fin n) G),
+            @LT.lt.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                (@Preorder.toLT.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                  (@PartialOrder.toPreorder.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                    (@SimpleGraph.Subgraph.instPartialOrder.{0} (Fin n) G)))
+                H (@Top.top.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G) (@SimpleGraph.Subgraph.instTop.{0} (Fin n) G)) →
+              @SimpleGraph.IsRamseySizeLinear.{0} (@Set.Elem.{0} (Fin n) (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H))
+                (@Subtype.fintype.{0} (Fin n)
+                  (@Membership.mem.{0, 0} (Fin n) (Set.{0} (Fin n)) (@Set.instMembership.{0} (Fin n))
+                    (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H))
+                  (fun (a : Fin n) =>
+                    Classical.propDecidable
+                      (@Membership.mem.{0, 0} (Fin n) (Set.{0} (Fin n)) (@Set.instMembership.{0} (Fin n))
+                        (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H) a))
+                  (Fin.fintype n))
+                (@SimpleGraph.Subgraph.coe.{0} (Fin n) G H)) :=
+fun (N : ⋯) =>
+  let g : ⋯ := @Max.max.{0} Nat Nat.instMax N (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)));
+  have hg3 : ⋯ :=
+    @le_max_right.{0} Nat Nat.instLinearOrder N (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)));
+  have hNg : ⋯ :=
+    @le_max_left.{0} Nat Nat.instLinearOrder N (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)));
+  @Exists.casesOn.{1} Nat
+    (fun (M : Nat) =>
+      @Exists.{1} (SimpleGraph.{0} (Fin M)) fun (G₀ : SimpleGraph.{0} (Fin M)) =>
+        And (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) M)
+          (And
+            (@LE.le.{0} Nat instLENat
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) M)
+              (@Set.ncard.{0} (Sym2.{0} (Fin M)) (@SimpleGraph.edgeSet.{0} (Fin M) G₀)))
+            (∀ (u : Fin M) (c : @SimpleGraph.Walk.{0} (Fin M) G₀ u u),
+              @SimpleGraph.Walk.IsCycle.{0} (Fin M) G₀ u c →
+                @LT.lt.{0} Nat instLTNat g (@SimpleGraph.Walk.length.{0} (Fin M) G₀ u u c))))
+    (fun
+        (x :
+          @Exists.{1} Nat fun (M : Nat) =>
+            @Exists.{1} (SimpleGraph.{0} (Fin M)) fun (G₀ : SimpleGraph.{0} (Fin M)) =>
+              And (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) M)
+                (And
+                  (@LE.le.{0} Nat instLENat
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) M)
+                    (@Set.ncard.{0} (Sym2.{0} (Fin M)) (@SimpleGraph.edgeSet.{0} (Fin M) G₀)))
+                  (∀ (u : Fin M) (c : @SimpleGraph.Walk.{0} (Fin M) G₀ u u),
+                    @SimpleGraph.Walk.IsCycle.{0} (Fin M) G₀ u c →
+                      @LT.lt.{0} Nat instLTNat g (@SimpleGraph.Walk.length.{0} (Fin M) G₀ u u c)))) =>
+      @Exists.{1} Nat fun (n : Nat) =>
+        @Exists.{0} (@LE.le.{0} Nat instLENat N n) fun (x : @LE.le.{0} Nat instLENat N n) =>
+          @Exists.{1} (SimpleGraph.{0} (Fin n)) fun (G : SimpleGraph.{0} (Fin n)) =>
+            And (Not (@SimpleGraph.IsRamseySizeLinear.{0} (Fin n) (Fin.fintype n) G))
+              (∀ (H : @SimpleGraph.Subgraph.{0} (Fin n) G),
+                @LT.lt.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                    (@Preorder.toLT.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                      (@PartialOrder.toPreorder.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                        (@SimpleGraph.Subgraph.instPartialOrder.{0} (Fin n) G)))
+                    H
+                    (@Top.top.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G) (@SimpleGraph.Subgraph.instTop.{0} (Fin n) G)) →
+                  @SimpleGraph.IsRamseySizeLinear.{0}
+                    (@Set.Elem.{0} (Fin n) (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H))
+                    (@Subtype.fintype.{0} (Fin n)
+                      (@Membership.mem.{0, 0} (Fin n) (Set.{0} (Fin n)) (@Set.instMembership.{0} (Fin n))
+                        (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H))
+                      (fun (a : Fin n) =>
+                        Classical.propDecidable
+                          (@Membership.mem.{0, 0} (Fin n) (Set.{0} (Fin n)) (@Set.instMembership.{0} (Fin n))
+                            (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H) a))
+                      (Fin.fintype n))
+                    (@SimpleGraph.Subgraph.coe.{0} (Fin n) G H)))
+    (Erdos79.exists_high_girth_dense_graph g hg3) fun (M : ⋯) (h : ⋯) =>
+    @Exists.casesOn.{1} (SimpleGraph.{0} (Fin M))
+      (fun (G₀ : SimpleGraph.{0} (Fin M)) =>
+        And (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) M)
+          (And
+            (@LE.le.{0} Nat instLENat
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) M)
+              (@Set.ncard.{0} (Sym2.{0} (Fin M)) (@SimpleGraph.edgeSet.{0} (Fin M) G₀)))
+            (∀ (u : Fin M) (c : @SimpleGraph.Walk.{0} (Fin M) G₀ u u),
+              @SimpleGraph.Walk.IsCycle.{0} (Fin M) G₀ u c →
+                @LT.lt.{0} Nat instLTNat g (@SimpleGraph.Walk.length.{0} (Fin M) G₀ u u c))))
+      (fun
+          (x :
+            @Exists.{1} (SimpleGraph.{0} (Fin M)) fun (G₀ : SimpleGraph.{0} (Fin M)) =>
+              And (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) M)
+                (And
+                  (@LE.le.{0} Nat instLENat
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) M)
+                    (@Set.ncard.{0} (Sym2.{0} (Fin M)) (@SimpleGraph.edgeSet.{0} (Fin M) G₀)))
+                  (∀ (u : Fin M) (c : @SimpleGraph.Walk.{0} (Fin M) G₀ u u),
+                    @SimpleGraph.Walk.IsCycle.{0} (Fin M) G₀ u c →
+                      @LT.lt.{0} Nat instLTNat g (@SimpleGraph.Walk.length.{0} (Fin M) G₀ u u c)))) =>
+        @Exists.{1} Nat fun (n : Nat) =>
+          @Exists.{0} (@LE.le.{0} Nat instLENat N n) fun (x : @LE.le.{0} Nat instLENat N n) =>
+            @Exists.{1} (SimpleGraph.{0} (Fin n)) fun (G : SimpleGraph.{0} (Fin n)) =>
+              And (Not (@SimpleGraph.IsRamseySizeLinear.{0} (Fin n) (Fin.fintype n) G))
+                (∀ (H : @SimpleGraph.Subgraph.{0} (Fin n) G),
+                  @LT.lt.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                      (@Preorder.toLT.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                        (@PartialOrder.toPreorder.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                          (@SimpleGraph.Subgraph.instPartialOrder.{0} (Fin n) G)))
+                      H
+                      (@Top.top.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                        (@SimpleGraph.Subgraph.instTop.{0} (Fin n) G)) →
+                    @SimpleGraph.IsRamseySizeLinear.{0}
+                      (@Set.Elem.{0} (Fin n) (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H))
+                      (@Subtype.fintype.{0} (Fin n)
+                        (@Membership.mem.{0, 0} (Fin n) (Set.{0} (Fin n)) (@Set.instMembership.{0} (Fin n))
+                          (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H))
+                        (fun (a : Fin n) =>
+                          Classical.propDecidable
+                            (@Membership.mem.{0, 0} (Fin n) (Set.{0} (Fin n)) (@Set.instMembership.{0} (Fin n))
+                              (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H) a))
+                        (Fin.fintype n))
+                      (@SimpleGraph.Subgraph.coe.{0} (Fin n) G H)))
+      h fun (G₀ : ⋯) (h : ⋯) =>
+      @And.casesOn.{0} (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) M)
+        (And
+          (@LE.le.{0} Nat instLENat
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) M)
+            (@Set.ncard.{0} (Sym2.{0} (Fin M)) (@SimpleGraph.edgeSet.{0} (Fin M) G₀)))
+          (∀ (u : Fin M) (c : @SimpleGraph.Walk.{0} (Fin M) G₀ u u),
+            @SimpleGraph.Walk.IsCycle.{0} (Fin M) G₀ u c →
+              @LT.lt.{0} Nat instLTNat g (@SimpleGraph.Walk.length.{0} (Fin M) G₀ u u c)))
+        (fun
+            (x :
+              And (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) M)
+                (And
+                  (@LE.le.{0} Nat instLENat
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) M)
+                    (@Set.ncard.{0} (Sym2.{0} (Fin M)) (@SimpleGraph.edgeSet.{0} (Fin M) G₀)))
+                  (∀ (u : Fin M) (c : @SimpleGraph.Walk.{0} (Fin M) G₀ u u),
+                    @SimpleGraph.Walk.IsCycle.{0} (Fin M) G₀ u c →
+                      @LT.lt.{0} Nat instLTNat g (@SimpleGraph.Walk.length.{0} (Fin M) G₀ u u c)))) =>
+          @Exists.{1} Nat fun (n : Nat) =>
+            @Exists.{0} (@LE.le.{0} Nat instLENat N n) fun (x : @LE.le.{0} Nat instLENat N n) =>
+              @Exists.{1} (SimpleGraph.{0} (Fin n)) fun (G : SimpleGraph.{0} (Fin n)) =>
+                And (Not (@SimpleGraph.IsRamseySizeLinear.{0} (Fin n) (Fin.fintype n) G))
+                  (∀ (H : @SimpleGraph.Subgraph.{0} (Fin n) G),
+                    @LT.lt.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                        (@Preorder.toLT.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                          (@PartialOrder.toPreorder.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                            (@SimpleGraph.Subgraph.instPartialOrder.{0} (Fin n) G)))
+                        H
+                        (@Top.top.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                          (@SimpleGraph.Subgraph.instTop.{0} (Fin n) G)) →
+                      @SimpleGraph.IsRamseySizeLinear.{0}
+                        (@Set.Elem.{0} (Fin n) (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H))
+                        (@Subtype.fintype.{0} (Fin n)
+                          (@Membership.mem.{0, 0} (Fin n) (Set.{0} (Fin n)) (@Set.instMembership.{0} (Fin n))
+                            (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H))
+                          (fun (a : Fin n) =>
+                            Classical.propDecidable
+                              (@Membership.mem.{0, 0} (Fin n) (Set.{0} (Fin n)) (@Set.instMembership.{0} (Fin n))
+                                (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H) a))
+                          (Fin.fintype n))
+                        (@SimpleGraph.Subgraph.coe.{0} (Fin n) G H)))
+        h fun (hM_pos : ⋯) (right : ⋯) =>
+        @And.casesOn.{0}
+          (@LE.le.{0} Nat instLENat
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) M)
+            (@Set.ncard.{0} (Sym2.{0} (Fin M)) (@SimpleGraph.edgeSet.{0} (Fin M) G₀)))
+          (∀ (u : Fin M) (c : @SimpleGraph.Walk.{0} (Fin M) G₀ u u),
+            @SimpleGraph.Walk.IsCycle.{0} (Fin M) G₀ u c →
+              @LT.lt.{0} Nat instLTNat g (@SimpleGraph.Walk.length.{0} (Fin M) G₀ u u c))
+          (fun
+              (x :
+                And
+                  (@LE.le.{0} Nat instLENat
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) M)
+                    (@Set.ncard.{0} (Sym2.{0} (Fin M)) (@SimpleGraph.edgeSet.{0} (Fin M) G₀)))
+                  (∀ (u : Fin M) (c : @SimpleGraph.Walk.{0} (Fin M) G₀ u u),
+                    @SimpleGraph.Walk.IsCycle.{0} (Fin M) G₀ u c →
+                      @LT.lt.{0} Nat instLTNat g (@SimpleGraph.Walk.length.{0} (Fin M) G₀ u u c))) =>
+            @Exists.{1} Nat fun (n : Nat) =>
+              @Exists.{0} (@LE.le.{0} Nat instLENat N n) fun (x : @LE.le.{0} Nat instLENat N n) =>
+                @Exists.{1} (SimpleGraph.{0} (Fin n)) fun (G : SimpleGraph.{0} (Fin n)) =>
+                  And (Not (@SimpleGraph.IsRamseySizeLinear.{0} (Fin n) (Fin.fintype n) G))
+                    (∀ (H : @SimpleGraph.Subgraph.{0} (Fin n) G),
+                      @LT.lt.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                          (@Preorder.toLT.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                            (@PartialOrder.toPreorder.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                              (@SimpleGraph.Subgraph.instPartialOrder.{0} (Fin n) G)))
+                          H
+                          (@Top.top.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                            (@SimpleGraph.Subgraph.instTop.{0} (Fin n) G)) →
+                        @SimpleGraph.IsRamseySizeLinear.{0}
+                          (@Set.Elem.{0} (Fin n) (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H))
+                          (@Subtype.fintype.{0} (Fin n)
+                            (@Membership.mem.{0, 0} (Fin n) (Set.{0} (Fin n)) (@Set.instMembership.{0} (Fin n))
+                              (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H))
+                            (fun (a : Fin n) =>
+                              Classical.propDecidable
+                                (@Membership.mem.{0, 0} (Fin n) (Set.{0} (Fin n)) (@Set.instMembership.{0} (Fin n))
+                                  (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H) a))
+                            (Fin.fintype n))
+                          (@SimpleGraph.Subgraph.coe.{0} (Fin n) G H)))
+          right fun (hdense_nc : ⋯) (hgirth : ⋯) =>
+          have hdense : ⋯ :=
+            @Eq.mpr.{0}
+              (@LE.le.{0} Nat instLENat
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+                  (@Fintype.card.{0} (Fin M) (Fin.fintype M)))
+                (@Finset.card.{0} (Sym2.{0} (Fin M))
+                  (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                    (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀ (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M))
+                      fun (a b : Fin M) => Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b)))))
+              (@LE.le.{0} Nat instLENat
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) M)
+                (@Finset.card.{0} (Sym2.{0} (Fin M))
+                  (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                    (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀ (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M))
+                      fun (a b : Fin M) => Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b)))))
+              (@id.{0}
+                (@Eq.{1} Prop
+                  (@LE.le.{0} Nat instLENat
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+                      (@Fintype.card.{0} (Fin M) (Fin.fintype M)))
+                    (@Finset.card.{0} (Sym2.{0} (Fin M))
+                      (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                        (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀ (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M))
+                          fun (a b : Fin M) => Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b)))))
+                  (@LE.le.{0} Nat instLENat
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) M)
+                    (@Finset.card.{0} (Sym2.{0} (Fin M))
+                      (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                        (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀ (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M))
+                          fun (a b : Fin M) => Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b))))))
+                (@congrArg.{1, 1} Nat Prop (@Fintype.card.{0} (Fin M) (Fin.fintype M)) M
+                  (fun (_a : Nat) =>
+                    @LE.le.{0} Nat instLENat
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) _a)
+                      (@Finset.card.{0} (Sym2.{0} (Fin M))
+                        (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                          (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀ (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M))
+                            fun (a b : Fin M) => Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b)))))
+                  (Fintype.card_fin M)))
+              (have heq :
+                @Eq.{1} Nat (@Set.ncard.{0} (Sym2.{0} (Fin M)) (@SimpleGraph.edgeSet.{0} (Fin M) G₀))
+                  (@Finset.card.{0} (Sym2.{0} (Fin M))
+                    (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                      (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀ (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M))
+                        fun (a b : Fin M) => Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b)))) :=
+                @Eq.mpr.{0}
+                  (@Eq.{1} Nat (@Set.ncard.{0} (Sym2.{0} (Fin M)) (@SimpleGraph.edgeSet.{0} (Fin M) G₀))
+                    (@Finset.card.{0} (Sym2.{0} (Fin M))
+                      (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                        (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀ (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M))
+                          fun (a b : Fin M) => Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b)))))
+                  (@Eq.{1} Nat
+                    (@Set.ncard.{0} (Sym2.{0} (Fin M))
+                      (@SetLike.coe.{0, 0} (Finset.{0} (Sym2.{0} (Fin M))) (Sym2.{0} (Fin M))
+                        (@Finset.instSetLike.{0} (Sym2.{0} (Fin M)))
+                        (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                          (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀ (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M))
+                            fun (a b : Fin M) => Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b)))))
+                    (@Finset.card.{0} (Sym2.{0} (Fin M))
+                      (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                        (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀ (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M))
+                          fun (a b : Fin M) => Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b)))))
+                  (@id.{0}
+                    (@Eq.{1} Prop
+                      (@Eq.{1} Nat (@Set.ncard.{0} (Sym2.{0} (Fin M)) (@SimpleGraph.edgeSet.{0} (Fin M) G₀))
+                        (@Finset.card.{0} (Sym2.{0} (Fin M))
+                          (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                            (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀ (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M))
+                              fun (a b : Fin M) => Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b)))))
+                      (@Eq.{1} Nat
+                        (@Set.ncard.{0} (Sym2.{0} (Fin M))
+                          (@SetLike.coe.{0, 0} (Finset.{0} (Sym2.{0} (Fin M))) (Sym2.{0} (Fin M))
+                            (@Finset.instSetLike.{0} (Sym2.{0} (Fin M)))
+                            (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                              (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀
+                                (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M)) fun (a b : Fin M) =>
+                                Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b)))))
+                        (@Finset.card.{0} (Sym2.{0} (Fin M))
+                          (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                            (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀ (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M))
+                              fun (a b : Fin M) => Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b))))))
+                    (@congrArg.{1, 1} (Set.{0} (Sym2.{0} (Fin M))) Prop (@SimpleGraph.edgeSet.{0} (Fin M) G₀)
+                      (@SetLike.coe.{0, 0} (Finset.{0} (Sym2.{0} (Fin M))) (Sym2.{0} (Fin M))
+                        (@Finset.instSetLike.{0} (Sym2.{0} (Fin M)))
+                        (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                          (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀ (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M))
+                            fun (a b : Fin M) => Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b))))
+                      (fun (_a : Set.{0} (Sym2.{0} (Fin M))) =>
+                        @Eq.{1} Nat (@Set.ncard.{0} (Sym2.{0} (Fin M)) _a)
+                          (@Finset.card.{0} (Sym2.{0} (Fin M))
+                            (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                              (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀
+                                (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M)) fun (a b : Fin M) =>
+                                Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b)))))
+                      (@Eq.symm.{1} (Set.{0} (Sym2.{0} (Fin M)))
+                        (@SetLike.coe.{0, 0} (Finset.{0} (Sym2.{0} (Fin M))) (Sym2.{0} (Fin M))
+                          (@Finset.instSetLike.{0} (Sym2.{0} (Fin M)))
+                          (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                            (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀ (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M))
+                              fun (a b : Fin M) => Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b))))
+                        (@SimpleGraph.edgeSet.{0} (Fin M) G₀)
+                        (@SimpleGraph.coe_edgeFinset.{0} (Fin M) G₀
+                          (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀ (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M))
+                            fun (a b : Fin M) => Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b))))))
+                  (@Eq.mpr.{0}
+                    (@Eq.{1} Nat
+                      (@Set.ncard.{0} (Sym2.{0} (Fin M))
+                        (@SetLike.coe.{0, 0} (Finset.{0} (Sym2.{0} (Fin M))) (Sym2.{0} (Fin M))
+                          (@Finset.instSetLike.{0} (Sym2.{0} (Fin M)))
+                          (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                            (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀ (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M))
+                              fun (a b : Fin M) => Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b)))))
+                      (@Finset.card.{0} (Sym2.{0} (Fin M))
+                        (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                          (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀ (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M))
+                            fun (a b : Fin M) => Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b)))))
+                    (@Eq.{1} Nat
+                      (@Finset.card.{0} (Sym2.{0} (Fin M))
+                        (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                          (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀ (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M))
+                            fun (a b : Fin M) => Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b))))
+                      (@Finset.card.{0} (Sym2.{0} (Fin M))
+                        (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                          (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀ (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M))
+                            fun (a b : Fin M) => Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b)))))
+                    (@id.{0}
+                      (@Eq.{1} Prop
+                        (@Eq.{1} Nat
+                          (@Set.ncard.{0} (Sym2.{0} (Fin M))
+                            (@SetLike.coe.{0, 0} (Finset.{0} (Sym2.{0} (Fin M))) (Sym2.{0} (Fin M))
+                              (@Finset.instSetLike.{0} (Sym2.{0} (Fin M)))
+                              (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                                (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀
+                                  (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M)) fun (a b : Fin M) =>
+                                  Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b)))))
+                          (@Finset.card.{0} (Sym2.{0} (Fin M))
+                            (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                              (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀
+                                (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M)) fun (a b : Fin M) =>
+                                Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b)))))
+                        (@Eq.{1} Nat
+                          (@Finset.card.{0} (Sym2.{0} (Fin M))
+                            (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                              (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀
+                                (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M)) fun (a b : Fin M) =>
+                                Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b))))
+                          (@Finset.card.{0} (Sym2.{0} (Fin M))
+                            (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                              (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀
+                                (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M)) fun (a b : Fin M) =>
+                                Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b))))))
+                      (@congrArg.{1, 1} Nat Prop
+                        (@Set.ncard.{0} (Sym2.{0} (Fin M))
+                          (@SetLike.coe.{0, 0} (Finset.{0} (Sym2.{0} (Fin M))) (Sym2.{0} (Fin M))
+                            (@Finset.instSetLike.{0} (Sym2.{0} (Fin M)))
+                            (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                              (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀
+                                (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M)) fun (a b : Fin M) =>
+                                Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b)))))
+                        (@Finset.card.{0} (Sym2.{0} (Fin M))
+                          (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                            (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀ (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M))
+                              fun (a b : Fin M) => Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b))))
+                        (fun (_a : Nat) =>
+                          @Eq.{1} Nat _a
+                            (@Finset.card.{0} (Sym2.{0} (Fin M))
+                              (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                                (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀
+                                  (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M)) fun (a b : Fin M) =>
+                                  Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b)))))
+                        (@Set.ncard_coe_finset.{0} (Sym2.{0} (Fin M))
+                          (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                            (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀ (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M))
+                              fun (a b : Fin M) => Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b))))))
+                    (@Eq.refl.{1} Nat
+                      (@Finset.card.{0} (Sym2.{0} (Fin M))
+                        (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                          (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀ (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M))
+                            fun (a b : Fin M) => Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b))))));
+              @Decidable.byContradiction
+                (@LE.le.{0} Nat instLENat
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) M)
+                  (@Finset.card.{0} (Sym2.{0} (Fin M))
+                    (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                      (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀ (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M))
+                        fun (a b : Fin M) => Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b)))))
+                (Nat.decLe
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) M)
+                  (@Finset.card.{0} (Sym2.{0} (Fin M))
+                    (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                      (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀ (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M))
+                        fun (a b : Fin M) => Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b)))))
+                fun
+                  (a :
+                    Not
+                      (@LE.le.{0} Nat instLENat
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) M)
+                        (@Finset.card.{0} (Sym2.{0} (Fin M))
+                          (@SimpleGraph.edgeFinset.{0} (Fin M) G₀
+                            (@SimpleGraph.fintypeEdgeSet.{0} (Fin M) G₀ (@Sym2.instFintype.{0} (Fin M) (Fin.fintype M))
+                              fun (a b : Fin M) => Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b)))))) =>
+                Erdos79.erdos_79._proof_1_1 N M G₀ hdense_nc heq a);
+          have hG₀_not_rsl : ⋯ :=
+            @Erdos79.not_isRamseySizeLinear_of_four_mul_le.{0} (Fin M) (Fin.fintype M) (instDecidableEqFin M) G₀
+              (fun (a b : Fin M) => Classical.propDecidable (@SimpleGraph.Adj.{0} (Fin M) G₀ a b))
+              (@Eq.mpr.{0}
+                (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                  (@Fintype.card.{0} (Fin M) (Fin.fintype M)))
+                (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) M)
+                (@id.{0}
+                  (@Eq.{1} Prop
+                    (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                      (@Fintype.card.{0} (Fin M) (Fin.fintype M)))
+                    (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) M))
+                  (@congrArg.{1, 1} Nat Prop (@Fintype.card.{0} (Fin M) (Fin.fintype M)) M
+                    (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (Fintype.card_fin M)))
+                hM_pos)
+              hdense;
+          @Exists.casesOn.{1} (@SimpleGraph.Subgraph.{0} (Fin M) G₀)
+            (fun (H : @SimpleGraph.Subgraph.{0} (Fin M) G₀) =>
+              And
+                (Not
+                  (@SimpleGraph.IsRamseySizeLinear.{0}
+                    (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ H))
+                    (@Subtype.fintype.{0} (Fin M)
+                      (@Membership.mem.{0, 0} (Fin M) (Set.{0} (Fin M)) (@Set.instMembership.{0} (Fin M))
+                        (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ H))
+                      (fun (a : Fin M) =>
+                        Classical.propDecidable
+                          (@Membership.mem.{0, 0} (Fin M) (Set.{0} (Fin M)) (@Set.instMembership.{0} (Fin M))
+                            (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ H) a))
+                      (Fin.fintype M))
+                    (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ H)))
+                (∀ (K : @SimpleGraph.Subgraph.{0} (Fin M) G₀),
+                  @LT.lt.{0} (@SimpleGraph.Subgraph.{0} (Fin M) G₀)
+                      (@Preorder.toLT.{0} (@SimpleGraph.Subgraph.{0} (Fin M) G₀)
+                        (@PartialOrder.toPreorder.{0} (@SimpleGraph.Subgraph.{0} (Fin M) G₀)
+                          (@SimpleGraph.Subgraph.instPartialOrder.{0} (Fin M) G₀)))
+                      K H →
+                    @SimpleGraph.IsRamseySizeLinear.{0}
+                      (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ K))
+                      (@Subtype.fintype.{0} (Fin M)
+                        (@Membership.mem.{0, 0} (Fin M) (Set.{0} (Fin M)) (@Set.instMembership.{0} (Fin M))
+                          (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ K))
+                        (fun (a : Fin M) =>
+                          Classical.propDecidable
+                            (@Membership.mem.{0, 0} (Fin M) (Set.{0} (Fin M)) (@Set.instMembership.{0} (Fin M))
+                              (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ K) a))
+                        (Fin.fintype M))
+                      (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ K)))
+            (fun
+                (x :
+                  @Exists.{1} (@SimpleGraph.Subgraph.{0} (Fin M) G₀) fun (H : @SimpleGraph.Subgraph.{0} (Fin M) G₀) =>
+                    And
+                      (Not
+                        (@SimpleGraph.IsRamseySizeLinear.{0}
+                          (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ H))
+                          (@Subtype.fintype.{0} (Fin M)
+                            (@Membership.mem.{0, 0} (Fin M) (Set.{0} (Fin M)) (@Set.instMembership.{0} (Fin M))
+                              (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ H))
+                            (fun (a : Fin M) =>
+                              Classical.propDecidable
+                                (@Membership.mem.{0, 0} (Fin M) (Set.{0} (Fin M)) (@Set.instMembership.{0} (Fin M))
+                                  (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ H) a))
+                            (Fin.fintype M))
+                          (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ H)))
+                      (∀ (K : @SimpleGraph.Subgraph.{0} (Fin M) G₀),
+                        @LT.lt.{0} (@SimpleGraph.Subgraph.{0} (Fin M) G₀)
+                            (@Preorder.toLT.{0} (@SimpleGraph.Subgraph.{0} (Fin M) G₀)
+                              (@PartialOrder.toPreorder.{0} (@SimpleGraph.Subgraph.{0} (Fin M) G₀)
+                                (@SimpleGraph.Subgraph.instPartialOrder.{0} (Fin M) G₀)))
+                            K H →
+                          @SimpleGraph.IsRamseySizeLinear.{0}
+                            (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ K))
+                            (@Subtype.fintype.{0} (Fin M)
+                              (@Membership.mem.{0, 0} (Fin M) (Set.{0} (Fin M)) (@Set.instMembership.{0} (Fin M))
+                                (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ K))
+                              (fun (a : Fin M) =>
+                                Classical.propDecidable
+                                  (@Membership.mem.{0, 0} (Fin M) (Set.{0} (Fin M)) (@Set.instMembership.{0} (Fin M))
+                                    (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ K) a))
+                              (Fin.fintype M))
+                            (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ K))) =>
+              @Exists.{1} Nat fun (n : Nat) =>
+                @Exists.{0} (@LE.le.{0} Nat instLENat N n) fun (x : @LE.le.{0} Nat instLENat N n) =>
+                  @Exists.{1} (SimpleGraph.{0} (Fin n)) fun (G : SimpleGraph.{0} (Fin n)) =>
+                    And (Not (@SimpleGraph.IsRamseySizeLinear.{0} (Fin n) (Fin.fintype n) G))
+                      (∀ (H : @SimpleGraph.Subgraph.{0} (Fin n) G),
+                        @LT.lt.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                            (@Preorder.toLT.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                              (@PartialOrder.toPreorder.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                                (@SimpleGraph.Subgraph.instPartialOrder.{0} (Fin n) G)))
+                            H
+                            (@Top.top.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                              (@SimpleGraph.Subgraph.instTop.{0} (Fin n) G)) →
+                          @SimpleGraph.IsRamseySizeLinear.{0}
+                            (@Set.Elem.{0} (Fin n) (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H))
+                            (@Subtype.fintype.{0} (Fin n)
+                              (@Membership.mem.{0, 0} (Fin n) (Set.{0} (Fin n)) (@Set.instMembership.{0} (Fin n))
+                                (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H))
+                              (fun (a : Fin n) =>
+                                Classical.propDecidable
+                                  (@Membership.mem.{0, 0} (Fin n) (Set.{0} (Fin n)) (@Set.instMembership.{0} (Fin n))
+                                    (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H) a))
+                              (Fin.fintype n))
+                            (@SimpleGraph.Subgraph.coe.{0} (Fin n) G H)))
+            (@_private.JspPilot.Erdos79.0.Erdos79.exists_minimal_non_ramsey_subgraph.{0} (Fin M) (Fin.fintype M) G₀
+              hG₀_not_rsl)
+            fun (Hmin : ⋯) (h : ⋯) =>
+            @And.casesOn.{0}
+              (Not
+                (@SimpleGraph.IsRamseySizeLinear.{0}
+                  (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                  (@Subtype.fintype.{0} (Fin M)
+                    (@Membership.mem.{0, 0} (Fin M) (Set.{0} (Fin M)) (@Set.instMembership.{0} (Fin M))
+                      (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                    (fun (a : Fin M) =>
+                      Classical.propDecidable
+                        (@Membership.mem.{0, 0} (Fin M) (Set.{0} (Fin M)) (@Set.instMembership.{0} (Fin M))
+                          (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin) a))
+                    (Fin.fintype M))
+                  (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin)))
+              (∀ (K : @SimpleGraph.Subgraph.{0} (Fin M) G₀),
+                @LT.lt.{0} (@SimpleGraph.Subgraph.{0} (Fin M) G₀)
+                    (@Preorder.toLT.{0} (@SimpleGraph.Subgraph.{0} (Fin M) G₀)
+                      (@PartialOrder.toPreorder.{0} (@SimpleGraph.Subgraph.{0} (Fin M) G₀)
+                        (@SimpleGraph.Subgraph.instPartialOrder.{0} (Fin M) G₀)))
+                    K Hmin →
+                  @SimpleGraph.IsRamseySizeLinear.{0}
+                    (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ K))
+                    (@Subtype.fintype.{0} (Fin M)
+                      (@Membership.mem.{0, 0} (Fin M) (Set.{0} (Fin M)) (@Set.instMembership.{0} (Fin M))
+                        (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ K))
+                      (fun (a : Fin M) =>
+                        Classical.propDecidable
+                          (@Membership.mem.{0, 0} (Fin M) (Set.{0} (Fin M)) (@Set.instMembership.{0} (Fin M))
+                            (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ K) a))
+                      (Fin.fintype M))
+                    (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ K))
+              (fun
+                  (x :
+                    And
+                      (Not
+                        (@SimpleGraph.IsRamseySizeLinear.{0}
+                          (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                          (@Subtype.fintype.{0} (Fin M)
+                            (@Membership.mem.{0, 0} (Fin M) (Set.{0} (Fin M)) (@Set.instMembership.{0} (Fin M))
+                              (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                            (fun (a : Fin M) =>
+                              Classical.propDecidable
+                                (@Membership.mem.{0, 0} (Fin M) (Set.{0} (Fin M)) (@Set.instMembership.{0} (Fin M))
+                                  (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin) a))
+                            (Fin.fintype M))
+                          (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin)))
+                      (∀ (K : @SimpleGraph.Subgraph.{0} (Fin M) G₀),
+                        @LT.lt.{0} (@SimpleGraph.Subgraph.{0} (Fin M) G₀)
+                            (@Preorder.toLT.{0} (@SimpleGraph.Subgraph.{0} (Fin M) G₀)
+                              (@PartialOrder.toPreorder.{0} (@SimpleGraph.Subgraph.{0} (Fin M) G₀)
+                                (@SimpleGraph.Subgraph.instPartialOrder.{0} (Fin M) G₀)))
+                            K Hmin →
+                          @SimpleGraph.IsRamseySizeLinear.{0}
+                            (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ K))
+                            (@Subtype.fintype.{0} (Fin M)
+                              (@Membership.mem.{0, 0} (Fin M) (Set.{0} (Fin M)) (@Set.instMembership.{0} (Fin M))
+                                (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ K))
+                              (fun (a : Fin M) =>
+                                Classical.propDecidable
+                                  (@Membership.mem.{0, 0} (Fin M) (Set.{0} (Fin M)) (@Set.instMembership.{0} (Fin M))
+                                    (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ K) a))
+                              (Fin.fintype M))
+                            (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ K))) =>
+                @Exists.{1} Nat fun (n : Nat) =>
+                  @Exists.{0} (@LE.le.{0} Nat instLENat N n) fun (x : @LE.le.{0} Nat instLENat N n) =>
+                    @Exists.{1} (SimpleGraph.{0} (Fin n)) fun (G : SimpleGraph.{0} (Fin n)) =>
+                      And (Not (@SimpleGraph.IsRamseySizeLinear.{0} (Fin n) (Fin.fintype n) G))
+                        (∀ (H : @SimpleGraph.Subgraph.{0} (Fin n) G),
+                          @LT.lt.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                              (@Preorder.toLT.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                                (@PartialOrder.toPreorder.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                                  (@SimpleGraph.Subgraph.instPartialOrder.{0} (Fin n) G)))
+                              H
+                              (@Top.top.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                                (@SimpleGraph.Subgraph.instTop.{0} (Fin n) G)) →
+                            @SimpleGraph.IsRamseySizeLinear.{0}
+                              (@Set.Elem.{0} (Fin n) (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H))
+                              (@Subtype.fintype.{0} (Fin n)
+                                (@Membership.mem.{0, 0} (Fin n) (Set.{0} (Fin n)) (@Set.instMembership.{0} (Fin n))
+                                  (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H))
+                                (fun (a : Fin n) =>
+                                  Classical.propDecidable
+                                    (@Membership.mem.{0, 0} (Fin n) (Set.{0} (Fin n)) (@Set.instMembership.{0} (Fin n))
+                                      (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H) a))
+                                (Fin.fintype n))
+                              (@SimpleGraph.Subgraph.coe.{0} (Fin n) G H)))
+              h fun (hHmin_not_rsl : ⋯) (hHmin_min : ⋯) =>
+              have hnot_acyc : ⋯ :=
+                fun
+                  (hacyc :
+                    @SimpleGraph.IsAcyclic.{0} (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                      (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin)) =>
+                hHmin_not_rsl
+                  (@Erdos79.isRamseySizeLinear_of_isAcyclic.{0}
+                    (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                    (@Subtype.fintype.{0} (Fin M)
+                      (@Membership.mem.{0, 0} (Fin M) (Set.{0} (Fin M)) (@Set.instMembership.{0} (Fin M))
+                        (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                      (fun (a : Fin M) =>
+                        Classical.propDecidable
+                          (@Membership.mem.{0, 0} (Fin M) (Set.{0} (Fin M)) (@Set.instMembership.{0} (Fin M))
+                            (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin) a))
+                      (Fin.fintype M))
+                    (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) hacyc);
+              @Exists.casesOn.{1} (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                (fun ⦃v : @Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin)⦄ =>
+                  @Exists.{1}
+                    (@SimpleGraph.Walk.{0} (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                      (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v)
+                    fun
+                      (c :
+                        @SimpleGraph.Walk.{0} (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                          (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v) =>
+                    @SimpleGraph.Walk.IsCycle.{0}
+                      (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                      (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v c)
+                (fun
+                    (x :
+                      @Exists.{1} (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                        fun ⦃v : @Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin)⦄ =>
+                        @Exists.{1}
+                          (@SimpleGraph.Walk.{0}
+                            (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                            (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v)
+                          fun
+                            (c :
+                              @SimpleGraph.Walk.{0}
+                                (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                                (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v) =>
+                          @SimpleGraph.Walk.IsCycle.{0}
+                            (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                            (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v c) =>
+                  @Exists.{1} Nat fun (n : Nat) =>
+                    @Exists.{0} (@LE.le.{0} Nat instLENat N n) fun (x : @LE.le.{0} Nat instLENat N n) =>
+                      @Exists.{1} (SimpleGraph.{0} (Fin n)) fun (G : SimpleGraph.{0} (Fin n)) =>
+                        And (Not (@SimpleGraph.IsRamseySizeLinear.{0} (Fin n) (Fin.fintype n) G))
+                          (∀ (H : @SimpleGraph.Subgraph.{0} (Fin n) G),
+                            @LT.lt.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                                (@Preorder.toLT.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                                  (@PartialOrder.toPreorder.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                                    (@SimpleGraph.Subgraph.instPartialOrder.{0} (Fin n) G)))
+                                H
+                                (@Top.top.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                                  (@SimpleGraph.Subgraph.instTop.{0} (Fin n) G)) →
+                              @SimpleGraph.IsRamseySizeLinear.{0}
+                                (@Set.Elem.{0} (Fin n) (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H))
+                                (@Subtype.fintype.{0} (Fin n)
+                                  (@Membership.mem.{0, 0} (Fin n) (Set.{0} (Fin n)) (@Set.instMembership.{0} (Fin n))
+                                    (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H))
+                                  (fun (a : Fin n) =>
+                                    Classical.propDecidable
+                                      (@Membership.mem.{0, 0} (Fin n) (Set.{0} (Fin n))
+                                        (@Set.instMembership.{0} (Fin n)) (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H)
+                                        a))
+                                  (Fin.fintype n))
+                                (@SimpleGraph.Subgraph.coe.{0} (Fin n) G H)))
+                (@Eq.mp.{0}
+                  (Not
+                    (∀ ⦃v : @Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin)⦄
+                      (c :
+                        @SimpleGraph.Walk.{0} (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                          (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v),
+                      Not
+                        (@SimpleGraph.Walk.IsCycle.{0}
+                          (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                          (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v c)))
+                  (@Exists.{1} (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                    fun ⦃v : @Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin)⦄ =>
+                    @Exists.{1}
+                      (@SimpleGraph.Walk.{0} (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                        (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v)
+                      fun
+                        (c :
+                          @SimpleGraph.Walk.{0}
+                            (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                            (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v) =>
+                      @SimpleGraph.Walk.IsCycle.{0}
+                        (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                        (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v c)
+                  (@Eq.trans.{1} Prop
+                    (Not
+                      (∀ (x : @Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                        (c :
+                          @SimpleGraph.Walk.{0}
+                            (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                            (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) x x),
+                        Not
+                          (@SimpleGraph.Walk.IsCycle.{0}
+                            (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                            (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) x c)))
+                    (@Exists.{1} (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                      fun (x : @Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin)) =>
+                      Not
+                        (∀
+                          (c :
+                            @SimpleGraph.Walk.{0}
+                              (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                              (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) x x),
+                          Not
+                            (@SimpleGraph.Walk.IsCycle.{0}
+                              (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                              (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) x c)))
+                    (@Exists.{1} (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                      fun ⦃v : @Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin)⦄ =>
+                      @Exists.{1}
+                        (@SimpleGraph.Walk.{0} (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                          (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v)
+                        fun
+                          (c :
+                            @SimpleGraph.Walk.{0}
+                              (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                              (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v) =>
+                        @SimpleGraph.Walk.IsCycle.{0}
+                          (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                          (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v c)
+                    (@Mathlib.Tactic.Push.not_forall_eq.{1}
+                      (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                      fun ⦃v : @Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin)⦄ =>
+                      ∀
+                        (c :
+                          @SimpleGraph.Walk.{0}
+                            (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                            (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v),
+                        Not
+                          (@SimpleGraph.Walk.IsCycle.{0}
+                            (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                            (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v c))
+                    (@congrArg.{1, 1}
+                      (⦃v : @Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin)⦄ → Prop) Prop
+                      (fun ⦃v : @Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin)⦄ =>
+                        Not
+                          (∀
+                            (c :
+                              @SimpleGraph.Walk.{0}
+                                (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                                (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v),
+                            Not
+                              (@SimpleGraph.Walk.IsCycle.{0}
+                                (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                                (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v c)))
+                      (fun ⦃v : @Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin)⦄ =>
+                        @Exists.{1}
+                          (@SimpleGraph.Walk.{0}
+                            (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                            (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v)
+                          fun
+                            (c :
+                              @SimpleGraph.Walk.{0}
+                                (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                                (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v) =>
+                          @SimpleGraph.Walk.IsCycle.{0}
+                            (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                            (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v c)
+                      (@Exists.{1} (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin)))
+                      (@funext.{1, 1} (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                        (fun (x : @Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin)) => Prop)
+                        (fun (x : @Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin)) =>
+                          Not
+                            (∀
+                              (x_1 :
+                                @SimpleGraph.Walk.{0}
+                                  (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                                  (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) x x),
+                              Not
+                                (@SimpleGraph.Walk.IsCycle.{0}
+                                  (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                                  (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) x x_1)))
+                        (fun (x : @Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin)) =>
+                          @Exists.{1}
+                            (@SimpleGraph.Walk.{0}
+                              (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                              (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) x x)
+                            fun
+                              (c :
+                                @SimpleGraph.Walk.{0}
+                                  (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                                  (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) x x) =>
+                            @SimpleGraph.Walk.IsCycle.{0}
+                              (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                              (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) x c)
+                        fun ⦃v : @Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin)⦄ =>
+                        @Eq.trans.{1} Prop
+                          (Not
+                            (∀
+                              (x :
+                                @SimpleGraph.Walk.{0}
+                                  (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                                  (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v),
+                              Not
+                                (@SimpleGraph.Walk.IsCycle.{0}
+                                  (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                                  (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v x)))
+                          (@Exists.{1}
+                            (@SimpleGraph.Walk.{0}
+                              (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                              (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v)
+                            fun
+                              (x :
+                                @SimpleGraph.Walk.{0}
+                                  (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                                  (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v) =>
+                            Not
+                              (Not
+                                (@SimpleGraph.Walk.IsCycle.{0}
+                                  (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                                  (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v x)))
+                          (@Exists.{1}
+                            (@SimpleGraph.Walk.{0}
+                              (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                              (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v)
+                            fun
+                              (c :
+                                @SimpleGraph.Walk.{0}
+                                  (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                                  (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v) =>
+                            @SimpleGraph.Walk.IsCycle.{0}
+                              (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                              (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v c)
+                          (@Mathlib.Tactic.Push.not_forall_eq.{1}
+                            (@SimpleGraph.Walk.{0}
+                              (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                              (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v)
+                            fun
+                              (c :
+                                @SimpleGraph.Walk.{0}
+                                  (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                                  (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v) =>
+                            Not
+                              (@SimpleGraph.Walk.IsCycle.{0}
+                                (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                                (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v c))
+                          (@congrArg.{1, 1}
+                            ((c :
+                                @SimpleGraph.Walk.{0}
+                                  (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                                  (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v) →
+                              Prop)
+                            Prop
+                            (fun
+                                (c :
+                                  @SimpleGraph.Walk.{0}
+                                    (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                                    (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v) =>
+                              Not
+                                (Not
+                                  (@SimpleGraph.Walk.IsCycle.{0}
+                                    (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                                    (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v c)))
+                            (fun
+                                (c :
+                                  @SimpleGraph.Walk.{0}
+                                    (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                                    (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v) =>
+                              @SimpleGraph.Walk.IsCycle.{0}
+                                (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                                (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v c)
+                            (@Exists.{1}
+                              (@SimpleGraph.Walk.{0}
+                                (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                                (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v))
+                            (@funext.{1, 1}
+                              (@SimpleGraph.Walk.{0}
+                                (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                                (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v)
+                              (fun
+                                  (x :
+                                    @SimpleGraph.Walk.{0}
+                                      (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                                      (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v) =>
+                                Prop)
+                              (fun
+                                  (x :
+                                    @SimpleGraph.Walk.{0}
+                                      (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                                      (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v) =>
+                                Not
+                                  (Not
+                                    (@SimpleGraph.Walk.IsCycle.{0}
+                                      (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                                      (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v x)))
+                              (@SimpleGraph.Walk.IsCycle.{0}
+                                (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                                (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v)
+                              fun
+                                (c :
+                                  @SimpleGraph.Walk.{0}
+                                    (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                                    (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v) =>
+                              @Classical.not_not._simp_2
+                                (@SimpleGraph.Walk.IsCycle.{0}
+                                  (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                                  (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v c))))))
+                  hnot_acyc)
+                fun (v : ⋯) (h : ⋯) =>
+                @Exists.casesOn.{1}
+                  (@SimpleGraph.Walk.{0} (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                    (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v)
+                  (fun
+                      (c :
+                        @SimpleGraph.Walk.{0} (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                          (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v) =>
+                    @SimpleGraph.Walk.IsCycle.{0}
+                      (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                      (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v c)
+                  (fun
+                      (x :
+                        @Exists.{1}
+                          (@SimpleGraph.Walk.{0}
+                            (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                            (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v)
+                          fun
+                            (c :
+                              @SimpleGraph.Walk.{0}
+                                (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                                (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v) =>
+                          @SimpleGraph.Walk.IsCycle.{0}
+                            (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                            (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v c) =>
+                    @Exists.{1} Nat fun (n : Nat) =>
+                      @Exists.{0} (@LE.le.{0} Nat instLENat N n) fun (x : @LE.le.{0} Nat instLENat N n) =>
+                        @Exists.{1} (SimpleGraph.{0} (Fin n)) fun (G : SimpleGraph.{0} (Fin n)) =>
+                          And (Not (@SimpleGraph.IsRamseySizeLinear.{0} (Fin n) (Fin.fintype n) G))
+                            (∀ (H : @SimpleGraph.Subgraph.{0} (Fin n) G),
+                              @LT.lt.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                                  (@Preorder.toLT.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                                    (@PartialOrder.toPreorder.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                                      (@SimpleGraph.Subgraph.instPartialOrder.{0} (Fin n) G)))
+                                  H
+                                  (@Top.top.{0} (@SimpleGraph.Subgraph.{0} (Fin n) G)
+                                    (@SimpleGraph.Subgraph.instTop.{0} (Fin n) G)) →
+                                @SimpleGraph.IsRamseySizeLinear.{0}
+                                  (@Set.Elem.{0} (Fin n) (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H))
+                                  (@Subtype.fintype.{0} (Fin n)
+                                    (@Membership.mem.{0, 0} (Fin n) (Set.{0} (Fin n)) (@Set.instMembership.{0} (Fin n))
+                                      (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H))
+                                    (fun (a : Fin n) =>
+                                      Classical.propDecidable
+                                        (@Membership.mem.{0, 0} (Fin n) (Set.{0} (Fin n))
+                                          (@Set.instMembership.{0} (Fin n))
+                                          (@SimpleGraph.Subgraph.verts.{0} (Fin n) G H) a))
+                                    (Fin.fintype n))
+                                  (@SimpleGraph.Subgraph.coe.{0} (Fin n) G H)))
+                  h fun (c : ⋯) (hc : ⋯) =>
+                  have hc₀ : ⋯ :=
+                    @SimpleGraph.Walk.IsCycle.map.{0, 0}
+                      (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin)) (Fin M)
+                      (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) G₀ (@SimpleGraph.Subgraph.hom.{0} (Fin M) G₀ Hmin)
+                      v c
+                      (@Subtype.val_injective.{1} (Fin M) fun (x : Fin M) =>
+                        @Membership.mem.{0, 0} (Fin M) (Set.{0} (Fin M)) (@Set.instMembership.{0} (Fin M))
+                          (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin) x)
+                      hc;
+                  have hlen_gt : ⋯ :=
+                    @Eq.mp.{0}
+                      (@LT.lt.{0} Nat instLTNat g
+                        (@SimpleGraph.Walk.length.{0} (Fin M) G₀
+                          (@Subtype.val.{1} (Fin M)
+                            (fun (x : Fin M) =>
+                              @Membership.mem.{0, 0} (Fin M) (Set.{0} (Fin M)) (@Set.instMembership.{0} (Fin M))
+                                (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin) x)
+                            v)
+                          (@Subtype.val.{1} (Fin M)
+                            (fun (x : Fin M) =>
+                              @Membership.mem.{0, 0} (Fin M) (Set.{0} (Fin M)) (@Set.instMembership.{0} (Fin M))
+                                (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin) x)
+                            v)
+                          (@SimpleGraph.Walk.map.{0, 0}
+                            (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin)) (Fin M)
+                            (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) G₀
+                            (@SimpleGraph.Subgraph.hom.{0} (Fin M) G₀ Hmin) v v c)))
+                      (@LT.lt.{0} Nat instLTNat g
+                        (@SimpleGraph.Walk.length.{0}
+                          (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                          (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v c))
+                      (@congrArg.{1, 1} Nat Prop
+                        (@SimpleGraph.Walk.length.{0} (Fin M) G₀
+                          (@Subtype.val.{1} (Fin M)
+                            (fun (x : Fin M) =>
+                              @Membership.mem.{0, 0} (Fin M) (Set.{0} (Fin M)) (@Set.instMembership.{0} (Fin M))
+                                (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin) x)
+                            v)
+                          (@Subtype.val.{1} (Fin M)
+                            (fun (x : Fin M) =>
+                              @Membership.mem.{0, 0} (Fin M) (Set.{0} (Fin M)) (@Set.instMembership.{0} (Fin M))
+                                (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin) x)
+                            v)
+                          (@SimpleGraph.Walk.map.{0, 0}
+                            (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin)) (Fin M)
+                            (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) G₀
+                            (@SimpleGraph.Subgraph.hom.{0} (Fin M) G₀ Hmin) v v c))
+                        (@SimpleGraph.Walk.length.{0}
+                          (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin))
+                          (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) v v c)
+                        (@LT.lt.{0} Nat instLTNat g)
+                        (@SimpleGraph.Walk.length_map.{0, 0}
+                          (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin)) (Fin M)
+                          (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) G₀
+                          (@SimpleGraph.Subgraph.hom.{0} (Fin M) G₀ Hmin) v v c))
+                      (hgirth
+                        (@Subtype.val.{1} (Fin M)
+                          (fun (x : Fin M) =>
+                            @Membership.mem.{0, 0} (Fin M) (Set.{0} (Fin M)) (@Set.instMembership.{0} (Fin M))
+                              (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin) x)
+                          v)
+                        (@SimpleGraph.Walk.map.{0, 0}
+                          (@Set.Elem.{0} (Fin M) (@SimpleGraph.Subgraph.verts.{0} (Fin M) G₀ Hmin)) (Fin M)
+                          (@SimpleGraph.Subgraph.coe.{0} (Fin M) G₀ Hmin) G₀ (@SimpleGraph.Subgraph.hom.{0} (Fin M) ⋯ ⋯)
+                          ⋯ ⋯ ⋯)
+                        ⋯);
+                  ⋯
+'Erdos79.erdos_79' depends on axioms: [propext, Classical.choice, Quot.sound]

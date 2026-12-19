@@ -1,0 +1,296 @@
+Erdos834.erdos_834.parts.ii : @Exists.{1} Nat fun (n : Nat) =>
+  @Exists.{1} (Finset.{0} (Finset.{0} (Fin n))) fun (H : Finset.{0} (Finset.{0} (Fin n))) =>
+    And (@Finset.IsUniform.{0} (Fin n) H (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+      (And
+        (@Finset.HasHypergraphChromaticNumber.{0} (Fin n) H
+          (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (And
+          (∀ (e : Finset.{0} (Fin n)),
+            @Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Finset.{0} (Finset.{0} (Fin n)))
+                (@Finset.instMembership.{0} (Finset.{0} (Fin n))) H e →
+              @Finset.HypergraphColorable.{0} (Fin n)
+                (@Finset.erase.{0} (Finset.{0} (Fin n))
+                  (fun (a b : Finset.{0} (Fin n)) => @Finset.decidableEq.{0} (Fin n) (instDecidableEqFin n) a b) H e)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (And
+            (∀ (v : Fin n),
+              @Finset.HypergraphColorable.{0} (Fin n)
+                (@Finset.filter.{0} (Finset.{0} (Fin n))
+                  (fun (e : Finset.{0} (Fin n)) =>
+                    Not (@Membership.mem.{0, 0} (Fin n) (Finset.{0} (Fin n)) (@Finset.instMembership.{0} (Fin n)) e v))
+                  (fun (a : Finset.{0} (Fin n)) =>
+                    @instDecidableNot
+                      (@Membership.mem.{0, 0} (Fin n) (Finset.{0} (Fin n)) (@Finset.instMembership.{0} (Fin n)) a v)
+                      (@Finset.decidableMem.{0} (Fin n) (instDecidableEqFin n) v a))
+                  H)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (∀ (v : Fin n),
+              @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+                (@Finset.hypergraphDegree.{0} (Fin n) (instDecidableEqFin n) H v)))))
+theorem Erdos834.erdos_834.parts.ii : @Exists.{1} Nat fun (n : Nat) =>
+  @Exists.{1} (Finset.{0} (Finset.{0} (Fin n))) fun (H : Finset.{0} (Finset.{0} (Fin n))) =>
+    And (@Finset.IsUniform.{0} (Fin n) H (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+      (And
+        (@Finset.HasHypergraphChromaticNumber.{0} (Fin n) H
+          (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (And
+          (∀ (e : Finset.{0} (Fin n)),
+            @Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Finset.{0} (Finset.{0} (Fin n)))
+                (@Finset.instMembership.{0} (Finset.{0} (Fin n))) H e →
+              @Finset.HypergraphColorable.{0} (Fin n)
+                (@Finset.erase.{0} (Finset.{0} (Fin n))
+                  (fun (a b : Finset.{0} (Fin n)) => @Finset.decidableEq.{0} (Fin n) (instDecidableEqFin n) a b) H e)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (And
+            (∀ (v : Fin n),
+              @Finset.HypergraphColorable.{0} (Fin n)
+                (@Finset.filter.{0} (Finset.{0} (Fin n))
+                  (fun (e : Finset.{0} (Fin n)) =>
+                    Not (@Membership.mem.{0, 0} (Fin n) (Finset.{0} (Fin n)) (@Finset.instMembership.{0} (Fin n)) e v))
+                  (fun (a : Finset.{0} (Fin n)) =>
+                    @instDecidableNot
+                      (@Membership.mem.{0, 0} (Fin n) (Finset.{0} (Fin n)) (@Finset.instMembership.{0} (Fin n)) a v)
+                      (@Finset.decidableMem.{0} (Fin n) (instDecidableEqFin n) v a))
+                  H)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (∀ (v : Fin n),
+              @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+                (@Finset.hypergraphDegree.{0} (Fin n) (instDecidableEqFin n) H v))))) :=
+@Exists.intro.{1} Nat
+  (fun (n : Nat) =>
+    @Exists.{1} (Finset.{0} (Finset.{0} (Fin n))) fun (H : Finset.{0} (Finset.{0} (Fin n))) =>
+      And (@Finset.IsUniform.{0} (Fin n) H (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (And
+          (@Finset.HasHypergraphChromaticNumber.{0} (Fin n) H
+            (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (And
+            (∀ (e : Finset.{0} (Fin n)),
+              @Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Finset.{0} (Finset.{0} (Fin n)))
+                  (@Finset.instMembership.{0} (Finset.{0} (Fin n))) H e →
+                @Finset.HypergraphColorable.{0} (Fin n)
+                  (@Finset.erase.{0} (Finset.{0} (Fin n))
+                    (fun (a b : Finset.{0} (Fin n)) => @Finset.decidableEq.{0} (Fin n) (instDecidableEqFin n) a b) H e)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (And
+              (∀ (v : Fin n),
+                @Finset.HypergraphColorable.{0} (Fin n)
+                  (@Finset.filter.{0} (Finset.{0} (Fin n))
+                    (fun (e : Finset.{0} (Fin n)) =>
+                      Not
+                        (@Membership.mem.{0, 0} (Fin n) (Finset.{0} (Fin n)) (@Finset.instMembership.{0} (Fin n)) e v))
+                    (fun (a : Finset.{0} (Fin n)) =>
+                      @instDecidableNot
+                        (@Membership.mem.{0, 0} (Fin n) (Finset.{0} (Fin n)) (@Finset.instMembership.{0} (Fin n)) a v)
+                        (@Finset.decidableMem.{0} (Fin n) (instDecidableEqFin n) v a))
+                    H)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              (∀ (v : Fin n),
+                @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+                  (@Finset.hypergraphDegree.{0} (Fin n) (instDecidableEqFin n) H v))))))
+  (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))
+  (@Exists.intro.{1} (Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))))
+    (fun (H : Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))) =>
+      And
+        (@Finset.IsUniform.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))) H
+          (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (And
+          (@Finset.HasHypergraphChromaticNumber.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+            H (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (And
+            (∀ (e : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))),
+              @Membership.mem.{0, 0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                  (Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))))
+                  (@Finset.instMembership.{0}
+                    (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))))
+                  H e →
+                @Finset.HypergraphColorable.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                  (@Finset.erase.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                    (fun (a b : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))) =>
+                      @Finset.decidableEq.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                        (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))) a b)
+                    H e)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (And
+              (∀ (v : Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))),
+                @Finset.HypergraphColorable.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                  (@Finset.filter.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                    (fun (e : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))) =>
+                      Not
+                        (@Membership.mem.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                          (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                          (@Finset.instMembership.{0}
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                          e v))
+                    (fun (a : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))) =>
+                      @instDecidableNot
+                        (@Membership.mem.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                          (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                          (@Finset.instMembership.{0}
+                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                          a v)
+                        (@Finset.decidableMem.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                          (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))) v a))
+                    H)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+              (∀ (v : Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))),
+                @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+                  (@Finset.hypergraphDegree.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                    (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))) H v))))))
+    Erdos834.witnessH
+    (@And.intro
+      (@Finset.IsUniform.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))) Erdos834.witnessH
+        (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+      (And
+        (@Finset.HasHypergraphChromaticNumber.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+          Erdos834.witnessH (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (And
+          (∀ (e : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))),
+            @Membership.mem.{0, 0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                (Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))))
+                (@Finset.instMembership.{0}
+                  (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))))
+                Erdos834.witnessH e →
+              @Finset.HypergraphColorable.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                (@Finset.erase.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                  (fun (a b : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))) =>
+                    @Finset.decidableEq.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                      (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))) a b)
+                  Erdos834.witnessH e)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (And
+            (∀ (v : Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))),
+              @Finset.HypergraphColorable.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                (@Finset.filter.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                  (fun (e : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))) =>
+                    Not
+                      (@Membership.mem.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                        (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                        (@Finset.instMembership.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                        e v))
+                  (fun (a : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))) =>
+                    @instDecidableNot
+                      (@Membership.mem.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                        (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                        (@Finset.instMembership.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                        a v)
+                      (@Finset.decidableMem.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                        (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))) v a))
+                  Erdos834.witnessH)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (∀ (v : Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))),
+              @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+                (@Finset.hypergraphDegree.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                  (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))) Erdos834.witnessH
+                  v)))))
+      _private.JspPilot.Erdos834PartII.0.Erdos834.witnessH_isUniform
+      (@And.intro
+        (@Finset.HasHypergraphChromaticNumber.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+          Erdos834.witnessH (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (And
+          (∀ (e : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))),
+            @Membership.mem.{0, 0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                (Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))))
+                (@Finset.instMembership.{0}
+                  (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))))
+                Erdos834.witnessH e →
+              @Finset.HypergraphColorable.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                (@Finset.erase.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                  (fun (a b : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))) =>
+                    @Finset.decidableEq.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                      (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))) a b)
+                  Erdos834.witnessH e)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (And
+            (∀ (v : Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))),
+              @Finset.HypergraphColorable.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                (@Finset.filter.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                  (fun (e : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))) =>
+                    Not
+                      (@Membership.mem.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                        (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                        (@Finset.instMembership.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                        e v))
+                  (fun (a : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))) =>
+                    @instDecidableNot
+                      (@Membership.mem.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                        (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                        (@Finset.instMembership.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                        a v)
+                      (@Finset.decidableMem.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                        (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))) v a))
+                  Erdos834.witnessH)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (∀ (v : Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))),
+              @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+                (@Finset.hypergraphDegree.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                  (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))) Erdos834.witnessH
+                  v))))
+        _private.JspPilot.Erdos834PartII.0.Erdos834.witnessH_chromatic3
+        (@And.intro
+          (∀ (e : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))),
+            @Membership.mem.{0, 0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                (Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))))
+                (@Finset.instMembership.{0}
+                  (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))))
+                Erdos834.witnessH e →
+              @Finset.HypergraphColorable.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                (@Finset.erase.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                  (fun (a b : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))) =>
+                    @Finset.decidableEq.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                      (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))) a b)
+                  Erdos834.witnessH e)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (And
+            (∀ (v : Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))),
+              @Finset.HypergraphColorable.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                (@Finset.filter.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                  (fun (e : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))) =>
+                    Not
+                      (@Membership.mem.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                        (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                        (@Finset.instMembership.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                        e v))
+                  (fun (a : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))) =>
+                    @instDecidableNot
+                      (@Membership.mem.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                        (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                        (@Finset.instMembership.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                        a v)
+                      (@Finset.decidableMem.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                        (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))) v a))
+                  Erdos834.witnessH)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (∀ (v : Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))),
+              @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+                (@Finset.hypergraphDegree.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                  (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))) Erdos834.witnessH
+                  v)))
+          _private.JspPilot.Erdos834PartII.0.Erdos834.witnessH_erase_colorable2
+          (@And.intro
+            (∀ (v : Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))),
+              @Finset.HypergraphColorable.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                (@Finset.filter.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                  (fun (e : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))) =>
+                    Not
+                      (@Membership.mem.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                        (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                        (@Finset.instMembership.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                        e v))
+                  (fun (a : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))) =>
+                    @instDecidableNot
+                      (@Membership.mem.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                        (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                        (@Finset.instMembership.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))))
+                        a v)
+                      (@Finset.decidableMem.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                        (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))) v a))
+                  Erdos834.witnessH)
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (∀ (v : Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))),
+              @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))
+                (@Finset.hypergraphDegree.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                  (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9)))) Erdos834.witnessH
+                  v))
+            _private.JspPilot.Erdos834PartII.0.Erdos834.witnessH_vertex_del_colorable2
+            _private.JspPilot.Erdos834PartII.0.Erdos834.witnessH_min_degree)))))
+'Erdos834.erdos_834.parts.ii' depends on axioms: [propext, Classical.choice, Quot.sound]
