@@ -1,0 +1,57 @@
+name: Lean 4 Cross-OS Verification CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lean-verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-14]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install elan & pinned Lean toolchain
+        shell: bash
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib olean cache & build
+        shell: bash
+        run: |
+          lake exe cache get
+          lake build
+
+      - name: Independent kernel replay (leanchecker)
+        shell: bash
+        run: |
+          for mod in \
+            JspPilot.Erdos834PartI \
+            JspPilot.Erdos834PartII \
+            JspPilot.ComparatorCheck \
+            JspPilot.Erdos79 \
+            JspPilot.ComparatorCheck79; do
+            echo "=== leanchecker $mod ==="
+            lake env leanchecker "$mod"
+          done
+
+      - name: Axiom & forbidden-token gate
+        shell: bash
+        run: |
+          if grep -rnE '\b(sorry|admit|native_decide|axiom|unsafe|debug\.skipKernelTC)\b' JspPilot/; then
+            echo "Forbidden token found in JspPilot/" >&2
+            exit 1
+          fi
+          OUT=$(printf 'import JspPilot\n#print axioms Erdos834.erdos_834.parts.i\n#print axioms Erdos834.erdos_834.parts.ii\n#print axioms Erdos79.erdos_79\n' | lake env lean --stdin)
+          echo "$OUT"
+          echo "$OUT" | grep -q "sorryAx" && { echo "sorryAx detected!" >&2; exit 1; } || true
+          echo "$OUT" | grep -q "ofReduceBool" && { echo "native_decide/ofReduceBool detected!" >&2; exit 1; } || true
+          echo "$OUT" | grep -q "'Erdos834.erdos_834.parts.i' depends on axioms: \[propext, Classical.choice, Quot.sound\]"
+          echo "$OUT" | grep -q "'Erdos834.erdos_834.parts.ii' depends on axioms: \[propext, Classical.choice, Quot.sound\]"
+          echo "$OUT" | grep -q "'Erdos79.erdos_79' depends on axioms: \[propext, Classical.choice, Quot.sound\]"

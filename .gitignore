@@ -1,0 +1,9 @@
+.lake/
+*.olean
+*.olean.server
+*.ilean
+*.trace
+*.ir
+*.c
+*.o
+*.hash
